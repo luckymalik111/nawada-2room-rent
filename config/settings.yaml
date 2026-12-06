@@ -1,0 +1,44 @@
+# =====================================================================
+#  Automation settings — kab, kahan, kitna post karna hai.
+# =====================================================================
+
+paths:
+  python: "C:/Python314/python.exe"
+  pythonw: "C:/Python314/pythonw.exe"
+  # WhatsApp Web ka logged-in Edge profile (1 Nov ko QR scan karke login kiya tha)
+  wa_profile: "C:/Users/Filix-Admin/WhatsAppStatus/edge_profile"
+  local_backup_dir: "D:/Backups/rent_pipeline"
+  onedrive_backup_dir: "C:/Users/Filix-Admin/OneDrive/Backups/rent_pipeline"
+
+whatsapp_status:
+  enabled: true
+  # Har slot mein kitne items. Bahut zyada daaloge to log status mute kar dete hain — 3-5 best hai.
+  slots:
+    morning: {time: "09:30", items: 4}
+    evening: {time: "19:30", items: 3}
+  max_attempts: 3
+  # Status 24 ghante rehta hai; agar kisi din post miss ho gaya to watchdog turant post karega
+  catch_up_if_missed: true
+  headless: false          # WhatsApp Web headless mein block karta hai, isliye window khulegi (minimized)
+
+telegram:
+  enabled: true            # token .env mein ho tabhi chalega
+  # Kirayedar bot ko message karein to auto-reply + visit booking
+  public_enquiry_bot: true
+
+ai:
+  # Free AI chain: pehle local Ollama (offline, free), phir Gemini free API (agar key ho), warna templates
+  order: ["ollama", "gemini", "templates"]
+  ollama_model: "qwen3:4b"
+  gemini_model: "gemini-2.0-flash"
+
+watchdog:
+  every_minutes: 30
+  daily_report_time: "21:00"
+  backup_time: "23:30"
+  min_free_disk_gb: 3
+
+cloud:
+  # GitHub Actions (PC band ho tab bhi chalta hai)
+  repo: "luckymalik111/nawada-2room-rent"
+  backup_repo: "luckymalik111/rent-pipeline-backup"   # private

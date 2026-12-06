@@ -1,0 +1,43 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><style>
+{% include "_base.css" %}
+.wrap { position: relative; width: {{ W }}px; height: {{ H }}px; background: #fff; }
+.head { position: absolute; top: 0; left: 0; right: 0; height: 520px; padding-top: 170px; text-align: center; }
+.head h1 { font-size: 112px; line-height: 1.05; font-weight: 800; }
+.head .sub { margin-top: 22px; font-size: 44px; letter-spacing: 6px; font-weight: 800; }
+.photo { position: absolute; top: 470px; left: 50px; width: 980px; height: 560px; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.tag { position: absolute; top: 498px; left: 80px; font-size: 34px; }
+.loc { position: absolute; top: 1052px; left: 50px; right: 50px; text-align: center; font-size: 44px; font-weight: 700;
+       padding: 16px 10px; border-radius: 20px; }
+.rents { position: absolute; top: 1150px; left: 50px; right: 50px; display: flex; gap: 18px; }
+.rent { flex: 1; border: 4px solid #c8102e; border-radius: 22px; text-align: center; padding: 14px 6px 12px; }
+.rent .fl { font-size: 34px; font-weight: 700; color: #c8102e; }
+.rent .amt { font-size: 56px; font-weight: 900; font-family: "Segoe UI", Arial; line-height: 1.1; }
+.rent .ex { font-size: 30px; font-weight: 700; color: #444; min-height: 40px; }
+.feats { position: absolute; top: 1385px; left: 70px; right: 40px; display: grid; grid-template-columns: 1fr 1fr;
+         gap: 6px 18px; font-size: 36px; font-weight: 700; }
+.foot { position: absolute; left: 50px; right: 50px; top: 1540px; height: 230px; border: 5px solid #c8102e; border-radius: 30px;
+        display: flex; align-items: center; padding: 0 28px; gap: 28px; }
+.foot .qr { width: 200px; height: 200px; padding: 6px; }
+.foot .t1 { font-size: 34px; font-weight: 700; color: #c8102e; }
+.foot .phone { font-size: 84px; line-height: 1.05; }
+.foot .t2 { font-size: 30px; font-weight: 600; color: #333; }
+</style></head><body><div class="wrap">
+  <div class="head red"><h1>किराये के लिए खाली</h1><div class="sub en">TO-LET • 2 ROOM SET</div></div>
+  <div class="photo round"><img src="{{ photo }}"></div>
+  <div class="tag chip yel">{{ photo_label }}</div>
+  <div class="loc yel">🚇 {{ p.location.landmark_hi }}</div>
+  <div class="rents">
+    {% for u in units %}<div class="rent"><div class="fl">{{ u.label_hi }}</div><div class="amt">{{ inr(u.rent) }}</div>
+      <div class="ex">{% if u.extras_hi %}+ {{ u.extras_hi|join(', ') }}{% else %}&nbsp;{% endif %}</div></div>{% endfor %}
+  </div>
+  <div class="feats">
+    <div class="tick">2 बेड + अलमारी</div><div class="tick">मॉड्यूलर किचन</div>
+    <div class="tick">हरियाली वाली बालकनी</div><div class="tick">कार पार्किंग</div>
+  </div>
+  <div class="foot">
+    <div class="qr"><img src="{{ qr }}"></div>
+    <div><div class="t1">कॉल / WhatsApp करें</div><div class="phone">{{ f.phone_spaced }}</div>
+      <div class="t2">{{ p.contact.name_hi }} (मालिक) • कोई ब्रोकरेज नहीं</div></div>
+  </div>
+</div></body></html>

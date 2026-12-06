@@ -1,0 +1,46 @@
+# Website FAQ + Telegram bot ke jawab. {placeholders} property.yaml se bharte hain.
+- q_hi: "किराया कितना है?"
+  a_hi: "{floors_hi}। {parking_hi}।"
+  q_en: "What is the rent?"
+  a_en: "{floors_en}. {parking_en}."
+  keys: [rent, kiraya, किराया, price, kitna, cost, ₹]
+- q_hi: "सिक्योरिटी डिपॉज़िट कितना है?"
+  a_hi: "सिक्योरिटी {deposit_hi} है। कोई ब्रोकरेज नहीं।"
+  q_en: "Security deposit?"
+  a_en: "{deposit_en}. No brokerage."
+  keys: [deposit, security, सिक्योरिटी, advance, broker, brokerage]
+- q_hi: "फ्लैट में क्या-क्या मिलेगा?"
+  a_hi: "{included_hi}। दूसरी मंज़िल पर फ्रिज और तीसरी पर कूलर भी।"
+  q_en: "What is included?"
+  a_en: "{included_en}. 2nd floor also has a refrigerator, 3rd floor a cooler."
+  keys: [furnish, furniture, bed, almirah, fridge, cooler, fan, saman, सामान]
+- q_hi: "फ्लैट कहाँ है? मेट्रो से कितना दूर?"
+  a_hi: "{landmark_hi}, {locality_hi}, नई दिल्ली-{pincode}। मेट्रो गेट नंबर 2 के बिल्कुल पास है — रास्ते की फोटो वेबसाइट पर हैं।"
+  q_en: "Where is it? How far from metro?"
+  a_en: "{landmark_en}, {locality_en}, New Delhi {pincode} — right next to Gate No. 2."
+  keys: [where, location, address, kahan, कहाँ, metro, gate, route, rasta, map]
+- q_hi: "कार पार्किंग है?"
+  a_hi: "हाँ, {parking_hi}।"
+  q_en: "Is there parking?"
+  a_en: "Yes — {parking_en}."
+  keys: [parking, car, bike, गाड़ी, पार्किंग]
+- q_hi: "किसे देंगे — फैमिली या बैचलर?"
+  a_hi: "{tenants_hi} को।"
+  q_en: "Family or bachelors?"
+  a_en: "{tenants_en}."
+  keys: [family, bachelor, student, couple, kis, किसे]
+- q_hi: "देखने कब आ सकते हैं?"
+  a_hi: "{visit_hi}। नंबर: {phone}"
+  q_en: "When can I visit?"
+  a_en: "{visit_en}. Phone: {phone}"
+  keys: [visit, dekhna, देखने, time, kab, कब, timing]
+- q_hi: "कब से शिफ्ट कर सकते हैं?"
+  a_hi: "तुरंत — फ्लैट खाली हैं।"
+  q_en: "When can I move in?"
+  a_en: "Immediately — the flats are vacant."
+  keys: [shift, move, available, kab se, khali, खाली]
+- q_hi: "बिजली-पानी का क्या है?"
+  a_hi: "बिजली-पानी की पूरी जानकारी के लिए कॉल करें: {phone}"
+  q_en: "Electricity & water?"
+  a_en: "Please call {phone} for electricity & water details."
+  keys: [bijli, electricity, water, pani, पानी, बिजली, meter]

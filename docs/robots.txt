@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /kit.html
+Sitemap: https://luckymalik111.github.io/nawada-2room-rent/sitemap.xml

@@ -1,0 +1,28 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><style>
+{% include "_base.css" %}
+.wrap { position: relative; width: {{ W }}px; height: {{ H }}px; overflow: hidden; background: #111; }
+.top { position: absolute; top: 175px; left: 0; right: 0; text-align: center; color: #fff; }
+.top .chip { font-size: 40px; }
+.top h2 { margin-top: 26px; font-size: 86px; line-height: 1.12; font-weight: 800; padding: 0 50px; }
+.top .en2 { margin-top: 8px; font-size: 40px; font-weight: 600; opacity: .92; }
+.ph { position: absolute; left: 40px; right: 40px; top: {{ ph_top }}px; height: {{ ph_h }}px; }
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+.bar { position: absolute; left: 40px; right: 40px; bottom: 170px; border-radius: 28px; background: #fff; padding: 22px 30px;
+       display: flex; align-items: center; gap: 24px; }
+.bar .qr { width: 170px; height: 170px; padding: 6px; flex: none; border: 3px solid #eee; }
+.bar .l1 { font-size: 40px; font-weight: 800; color: #c8102e; }
+.bar .l2 { font-size: 32px; font-weight: 700; }
+.bar .phone { font-size: 66px; }
+</style></head><body><div class="wrap">
+  <div class="bg-blur" style="background-image:url('{{ photo }}')"></div>
+  <div class="top shadow">
+    <span class="chip red">2 रूम सेट किराये पर • नवादा मेट्रो</span>
+    <h2>{{ label_hi }}</h2><div class="en2 en">{{ label_en }}</div>
+  </div>
+  <div class="ph round"><img src="{{ photo }}"></div>
+  <div class="bar">
+    <div class="qr"><img src="{{ qr }}"></div>
+    <div><div class="l1">{{ f.rent_min_en }} से • {{ f.available_floors_en }}</div>
+      <div class="l2">📞 कॉल / WhatsApp</div><div class="phone">{{ f.phone_spaced }}</div></div>
+  </div>
+</div></body></html>

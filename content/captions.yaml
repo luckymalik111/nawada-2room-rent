@@ -1,0 +1,178 @@
+# =====================================================================
+#  CONTENT BANK — saare ad texts. {curly} wale placeholders config/property.yaml
+#  se apne aap bharte hain (rent, floors, phone, website...). Facts yahan
+#  hard-code MAT karo — sirf property.yaml mein badlo.
+#  Rotation: har din alag caption chunta hai (rotation state: private/state).
+# =====================================================================
+
+# ---------- WhatsApp STATUS captions (chhote, 1-3 line) ----------
+status_captions:
+  - "🏠 किराये के लिए खाली — 2 रूम सेट, {landmark_hi}। {rent_min_hi} से शुरू। 📞 {phone} (कॉल/WhatsApp)"
+  - "🏠 2 Room Set kiraye par khaali — {landmark_hinglish}. {floors_hinglish}. 📞 {phone}"
+  - "🚇 Metro Gate No. 2 se bas kuch kadam! 2 Room Set khaali — {rent_min_hinglish} se. Photos/video: {website_short}  📞 {phone}"
+  - "🛏️ Bed, almirah, pankhe, 9 LED, modular kitchen — sab ready. Bas saaman lao aur shift ho jao! 2 Room Set, Nawada Metro. 📞 {phone}"
+  - "👨‍👩‍👧 Family aur working logon ke liye — 2 Room Set, Nawada Metro Gate 2 ke paas. Koi brokerage nahi. 📞 {phone}"
+  - "🌿 Balcony se hariyali ka nazara 🌴 — 2 Room Set kiraye par, Uttam Nagar (Nawada Metro). {rent_min_hinglish} se. 📞 {phone}"
+  - "🚗 Car parking bhi! ({parking_hinglish}) — 2 Room Set, Nawada Metro Gate 2. 📞 {phone}"
+  - "✅ {available_floors_en} khaali — 2 Room Set, Nawada Metro. Security sirf {deposit_hinglish}. 📞 {phone}"
+  - "📸 Ghar ki saari photos, video aur metro se rasta yahan dekhein 👉 {website_short}  | 📞 {phone}"
+  - "🙏 Apne jaan-pehchaan mein kisi ko ghar chahiye to yeh status share karein — 2 Room Set, Nawada Metro. 📞 {phone}"
+  - "🏢 Direct owner — {owner_hinglish}. 2 Room Set, Nawada Metro Gate No. 2. {floors_hinglish}. 📞 {phone}"
+  - "⚡ Turant shift ho sakte hain! 2 Room Set, Nawada (Uttam Nagar), metro ke bilkul paas. 📞 {phone}"
+
+# ---------- Facebook / Telegram / Instagram post (lamba, detail wala) ----------
+social_posts:
+  hinglish:
+    - |
+      🏠 2 ROOM SET KIRAYE KE LIYE KHAALI — Nawada Metro Gate No. 2 ke bilkul paas, Uttam Nagar, New Delhi
+
+      💰 Rent:
+      {floors_list_hinglish}
+      🚗 {parking_hinglish}
+      🔐 Security: {deposit_hinglish}
+
+      🛏️ Har flat mein: {included_hinglish}
+      🌿 Hariyali wali balcony • Bathroom & toilet alag-alag • Hawadaar, saaf kamre
+      👨‍👩‍👧 {tenants_hinglish} ke liye • Koi brokerage nahi (direct owner)
+
+      📸 Saari photos, video aur metro se rasta: {website}
+      📞 Call / WhatsApp: {phone} ({owner_hinglish})
+      🕙 Visit: {visit_hinglish}
+    - |
+      🚇 Metro ke paas ghar dhoondh rahe ho? Nawada Metro (Blue Line) Gate No. 2 se bas kuch kadam!
+
+      ✅ 2 Room Set — {available_floors_en} khaali
+      ✅ {floors_hinglish}
+      ✅ Semi-furnished: {included_hinglish}
+      ✅ {parking_hinglish}
+      ✅ Security sirf {deposit_hinglish}, koi brokerage nahi
+
+      Photos + video: {website}
+      📞 {phone} (Call/WhatsApp)
+  hi:
+    - |
+      🏠 किराये के लिए खाली — 2 रूम सेट
+      📍 {landmark_hi}, {locality_hi}, नई दिल्ली
+
+      💰 किराया:
+      {floors_list_hi}
+      🚗 {parking_hi}
+      🔐 सिक्योरिटी: {deposit_hi}
+
+      🛏️ हर फ्लैट में: {included_hi}
+      🌿 हरियाली वाली बालकनी • बाथरूम-टॉयलेट अलग-अलग • हवादार, साफ़ कमरे
+      👨‍👩‍👧 {tenants_hi} के लिए • कोई ब्रोकरेज नहीं
+
+      📸 फोटो, वीडियो और मेट्रो से रास्ता: {website}
+      📞 कॉल / WhatsApp: {phone} ({owner_hi})
+  en:
+    - |
+      🏠 2 ROOM SET FOR RENT — right next to Nawada Metro Station Gate No. 2 (Blue Line), Uttam Nagar, New Delhi 110059
+
+      💰 Rent:
+      {floors_list_en}
+      🚗 {parking_en}
+      🔐 Deposit: {deposit_en}
+
+      🛏️ Semi-furnished: {included_en}
+      🌿 Balcony with green view • Separate bathroom & toilet • Airy, bright rooms
+      👨‍👩‍👧 Ideal for {tenants_en} • No brokerage (direct owner)
+
+      📸 All photos, video & route from metro: {website}
+      📞 Call / WhatsApp: {phone} ({owner_en})
+
+hashtags: "#ToLet #RentDelhi #UttamNagar #Nawada #NawadaMetro #FlatForRent #2RoomSet #DelhiRent #WestDelhi #NoBrokerage #RoomForRent #DwarkaMor #BlueLine #FamilyFlat #KirayePar"
+
+# ---------- Portal listings (NoBroker / 99acres / MagicBricks / Housing / OLX / FB Marketplace) ----------
+portal:
+  title_en: "2 Room Set for Rent near Nawada Metro Gate 2, Uttam Nagar — Semi-Furnished, Balcony, Parking"
+  title_short_en: "2 Room Set near Nawada Metro, Uttam Nagar"
+  description_en: |
+    Semi-furnished 2 Room Set available for rent right next to Nawada Metro Station Gate No. 2 (Blue Line), Uttam Nagar, New Delhi 110059. Three identical-style flats are available — choose your floor:
+
+    {floors_list_en}
+
+    Every flat has: {included_en}.
+    • Balcony with green / park view
+    • Separate bathroom & toilet
+    • Airy, bright and freshly maintained rooms
+    • {parking_en}
+    • Security deposit: {deposit_en}
+    • Ideal for {tenants_en}
+    • Available immediately — no brokerage, deal directly with the owner
+
+    All photos, walkthrough video and the walking route from the metro gate: {website}
+    Call / WhatsApp: {phone} ({owner_en}). Visit: {visit_en}.
+  description_hi: |
+    नवादा मेट्रो स्टेशन गेट नंबर 2 (ब्लू लाइन) के बिल्कुल पास, उत्तम नगर, नई दिल्ली 110059 में सेमी-फर्निश्ड 2 रूम सेट किराये के लिए खाली हैं।
+
+    {floors_list_hi}
+
+    हर फ्लैट में: {included_hi}।
+    • हरियाली/पार्क व्यू वाली बालकनी
+    • बाथरूम और टॉयलेट अलग-अलग
+    • हवादार और साफ़-सुथरे कमरे
+    • {parking_hi}
+    • सिक्योरिटी: {deposit_hi}
+    • {tenants_hi} के लिए
+    • तुरंत शिफ्ट करें — कोई ब्रोकरेज नहीं, सीधे मालिक से बात करें
+
+    सारी फोटो, वीडियो और मेट्रो से रास्ता: {website}
+    कॉल / WhatsApp: {phone} ({owner_hi})। विज़िट: {visit_hi}।
+
+# ---------- YouTube (video upload karte waqt copy-paste) ----------
+youtube:
+  title: "2 Room Set for Rent near Nawada Metro Gate 2 | Uttam Nagar Delhi | {rent_min_en} se | Semi-Furnished"
+  description: |
+    2 Room Set kiraye ke liye khaali — Nawada Metro Station Gate No. 2 (Blue Line), Uttam Nagar, New Delhi 110059.
+
+    {floors_list_hinglish}
+    {parking_hinglish} | Security: {deposit_hinglish}
+    Har flat mein: {included_hinglish}
+    Family & working logon ke liye. Koi brokerage nahi — direct owner.
+
+    📸 Saari photos + rasta: {website}
+    📞 Call/WhatsApp: {phone}
+
+    #ToLet #UttamNagar #NawadaMetro #FlatForRent #DelhiRent
+  tags: "flat for rent uttam nagar, 2 room set for rent delhi, nawada metro flat, room for rent uttam nagar, to let delhi, flat near metro delhi, rent without brokerage delhi, semi furnished flat delhi, west delhi rent, dwarka mor flat"
+
+# ---------- WhatsApp Business auto-reply (papa ji ke phone par EK BAAR set karna) ----------
+whatsapp_business:
+  greeting: |
+    🙏 नमस्ते! 2 रूम सेट (नवादा मेट्रो गेट नंबर 2, उत्तम नगर) की पूरी जानकारी:
+    {floors_list_hi}
+    🚗 {parking_hi} | 🔐 सिक्योरिटी: {deposit_hi}
+    🛏️ हर फ्लैट में: {included_hi}
+    👨‍👩‍👧 {tenants_hi} | कोई ब्रोकरेज नहीं
+    📸 फोटो, वीडियो, रास्ता: {website}
+    📞 देखने के लिए कॉल करें: {phone} ({visit_hi})
+  away: |
+    🙏 नमस्ते! अभी जवाब नहीं दे पा रहे। 2 रूम सेट की पूरी जानकारी, फोटो और वीडियो यहाँ देखें: {website}
+    देखने आने के लिए कॉल करें: {phone}
+  quick_replies:
+    /rent: "किराया: {floors_hi} | {parking_hi} | सिक्योरिटी {deposit_hi}"
+    /photo: "सारी फोटो और वीडियो: {website}"
+    /route: "नवादा मेट्रो गेट नंबर 2 से बिल्कुल पास। रास्ता देखें: {website}#route"
+    /visit: "देखने का समय: {visit_hi}। आने से पहले {phone} पर कॉल कर दें।"
+
+# ---------- Voice scripts (edge-tts Hindi voice; papa ji forward kar sakein) ----------
+voice:
+  reel: >
+    नमस्ते! नवादा मेट्रो स्टेशन, गेट नंबर दो के बिल्कुल पास, उत्तम नगर में दो रूम सेट किराये के लिए खाली हैं।
+    {floors_spoken_hi}
+    हर फ्लैट में दो सिंगल बेड, एक अलमारी, दो पंखे, नौ एल ई डी लाइट और मॉड्यूलर किचन है।
+    हरियाली वाली बालकनी, और बाथरूम-टॉयलेट अलग-अलग।
+    कार पार्किंग दो हज़ार रुपये महीना अलग से।
+    फैमिली और नौकरी-पेशा लोगों के लिए। कोई ब्रोकरेज नहीं।
+    अभी कॉल या व्हाट्सऐप करें: {phone_spoken_hi}।
+  info: >
+    नमस्ते जी! यह जानकारी नवादा मेट्रो वाले दो रूम सेट के बारे में है।
+    फ्लैट नवादा मेट्रो स्टेशन के गेट नंबर दो के बिल्कुल पास है, उत्तम नगर, नई दिल्ली में।
+    {floors_spoken_hi}
+    हर फ्लैट में दो कमरे, मॉड्यूलर किचन, बालकनी, और बाथरूम-टॉयलेट अलग-अलग हैं।
+    साथ में दो सिंगल बेड, एक अलमारी, दो पंखे और नौ एल ई डी लाइट मिलेंगी।
+    कार पार्किंग चाहिए तो दो हज़ार रुपये महीना अलग से। सिक्योरिटी एक महीने का किराया।
+    फैमिली और नौकरी-पेशा लोगों को देंगे। कोई ब्रोकरेज नहीं, सीधे मालिक से।
+    फोटो, वीडियो और मेट्रो से रास्ता वेबसाइट पर है, लिंक इसी मैसेज के साथ है।
+    देखने आना हो तो सुबह दस से शाम सात बजे के बीच, आने से पहले कॉल कर दें: {phone_spoken_hi}। धन्यवाद!

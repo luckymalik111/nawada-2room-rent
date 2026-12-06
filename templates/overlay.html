@@ -1,0 +1,22 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><style>
+{% include "_base.css" %}
+/* Transparent PNG overlays for vertical videos (rendered with omit_background) */
+html, body { background: transparent !important; }
+.top { position: absolute; top: 150px; left: 40px; right: 40px; text-align: center; color: #fff; }
+.top .chip { font-size: 44px; padding: 12px 34px; }
+.top h2 { margin-top: 18px; font-size: 76px; font-weight: 800; line-height: 1.1; }
+.top .l { margin-top: 10px; font-size: 40px; font-weight: 700; }
+.bot { position: absolute; bottom: 150px; left: 40px; right: 40px; border-radius: 28px; background: #fff; padding: 20px 28px;
+       display: flex; gap: 22px; align-items: center; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+.bot .qr { width: 160px; height: 160px; padding: 4px; border: 3px solid #eee; flex: none; }
+.bot .a { font-size: 38px; font-weight: 800; color: #c8102e; } .bot .phone { font-size: 70px; } .bot .b { font-size: 30px; font-weight: 700; }
+.label { position: absolute; left: 40px; right: 40px; top: {{ label_top|default(1180) }}px; text-align: center; }
+.label span { display: inline-block; background: rgba(200,16,46,.92); color: #fff; font-size: 52px; font-weight: 800; border-radius: 18px; padding: 10px 30px; }
+</style></head><body>
+{% if part in ('top', 'both') %}<div class="top shadow"><span class="chip red">किराये के लिए खाली • TO-LET</span>
+  <h2>{{ title|default('2 रूम सेट • नवादा मेट्रो') }}</h2><div class="l">{{ subtitle|default(f.floors_hi) }}</div></div>{% endif %}
+{% if label %}<div class="label"><span>{{ label }}</span></div>{% endif %}
+{% if part in ('bottom', 'both') %}<div class="bot"><div class="qr"><img src="{{ qr }}"></div>
+  <div><div class="a">{{ f.rent_min_en }} से • कोई ब्रोकरेज नहीं</div><div class="phone">📞 {{ f.phone_spaced }}</div>
+  <div class="b">कॉल / WhatsApp • {{ p.contact.name_hi }} (मालिक)</div></div></div>{% endif %}
+</body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><style>
+{% include "_base.css" %}
+.wrap { position: relative; width: {{ W }}px; height: {{ H }}px; background: linear-gradient(160deg, #c8102e 0%, #8e0b21 100%); color: #fff; text-align: center; }
+h1 { position: absolute; top: 190px; left: 40px; right: 40px; font-size: 96px; line-height: 1.12; font-weight: 800; }
+.sub { position: absolute; top: 450px; left: 60px; right: 60px; font-size: 44px; font-weight: 600; }
+.qrbox { position: absolute; top: 600px; left: 190px; width: 700px; height: 700px; padding: 34px; border-radius: 40px; background: #fff; }
+.qrbox img { width: 100%; height: 100%; image-rendering: pixelated; }
+.scan { position: absolute; top: 1335px; left: 0; right: 0; font-size: 50px; font-weight: 800; color: #ffd400; }
+.phone { position: absolute; top: 1440px; left: 0; right: 0; font-size: 108px; }
+.t { position: absolute; top: 1590px; left: 0; right: 0; font-size: 38px; font-weight: 700; }
+</style></head><body><div class="wrap">
+  <h1>घर की सारी फोटो, वीडियो और रास्ता</h1>
+  <div class="sub">2 रूम सेट • नवादा मेट्रो गेट नं. 2 • {{ f.rent_min_en }} से</div>
+  <div class="qrbox"><img src="{{ qr }}"></div>
+  <div class="scan">📷 कैमरा से QR स्कैन करें</div>
+  <div class="phone">{{ f.phone_spaced }}</div>
+  <div class="t">कॉल / WhatsApp • {{ p.contact.name_hi }} (मालिक)</div>
+</div></body></html>

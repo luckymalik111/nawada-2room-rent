@@ -1,0 +1,60 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 210mm; height: 297mm; }
+body { font-family: "Nirmala UI", "Segoe UI", Arial, sans-serif; color: #1a1a1a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.en { font-family: "Segoe UI", Arial, sans-serif; }
+.page { width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; }
+.head { background: #c8102e; color: #fff; text-align: center; padding: 6mm 0 4mm; }
+.head h1 { font-size: 42pt; line-height: 1.05; font-weight: 800; }
+.head .sub { font-size: 15pt; letter-spacing: 3pt; font-weight: 800; margin-top: 1.5mm; }
+.band { background: #ffd400; display: flex; align-items: center; justify-content: space-between; padding: 2.5mm 9mm; gap: 4mm; }
+.band .a { font-size: 19pt; font-weight: 900; color: #c8102e; white-space: nowrap; }
+.band .b { font-size: 11.5pt; font-weight: 800; text-align: right; line-height: 1.3; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; padding: 4mm 9mm 0; }
+.grid .ph { position: relative; height: 41mm; border-radius: 3mm; overflow: hidden; border: .8mm solid #eee; }
+.grid img { width: 100%; height: 100%; object-fit: cover; }
+.grid .cap { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.62); color: #fff; font-size: 10.5pt; font-weight: 700; padding: 1mm 3mm; }
+.rent { margin: 4mm 9mm 0; border: .9mm solid #c8102e; border-radius: 3mm; overflow: hidden; }
+.rent table { width: 100%; border-collapse: collapse; font-size: 13pt; }
+.rent th { background: #c8102e; color: #fff; padding: 1.4mm 3mm; text-align: left; font-size: 12pt; }
+.rent td { padding: 1.4mm 3mm; border-top: .3mm solid #f0c0c8; font-weight: 700; }
+.rent td.amt { font-family: "Segoe UI", Arial; font-weight: 900; font-size: 16pt; color: #c8102e; text-align: right; white-space: nowrap; }
+.rent .note { background: #fff8e1; font-size: 11pt; padding: 1.4mm 3mm; font-weight: 700; }
+.feat { display: grid; grid-template-columns: 1fr 1fr; gap: .6mm 6mm; padding: 3.5mm 10mm 0; font-size: 12pt; font-weight: 700; }
+.feat div::before { content: "✔"; color: #c8102e; font-weight: 900; margin-right: 2mm; }
+.foot { margin: auto 9mm 7mm; height: 50mm; border: 1.2mm solid #c8102e; border-radius: 4mm; flex: none;
+        display: flex; align-items: center; padding: 0 6mm; gap: 6mm; }
+.foot .qr { width: 41mm; height: 41mm; flex: none; } .foot .qr img { width: 100%; height: 100%; image-rendering: pixelated; }
+.foot .t1 { font-size: 14pt; font-weight: 800; color: #c8102e; line-height: 1.25; }
+.foot .t2 { font-size: 10pt; font-weight: 600; margin-top: .8mm; }
+.foot .phone { font-family: "Segoe UI", Arial; font-weight: 900; font-size: 34pt; letter-spacing: .5pt; margin-top: .8mm; line-height: 1.1; }
+.foot .own { font-size: 10.5pt; font-weight: 700; color: #333; }
+</style></head><body><div class="page">
+  <div class="head"><h1>किराये के लिए खाली है</h1><div class="sub en">FOR RENT · TO-LET · 2 ROOM SET</div></div>
+  <div class="band"><div class="a">2 रूम सेट • सेमी-फर्निश्ड</div>
+    <div class="b">🚇 नवादा मेट्रो गेट नंबर 2 के पास<br>{{ p.location.locality_hi }}, नई दिल्ली-{{ p.location.pincode }}</div></div>
+  <div class="grid">
+    {% for ph in photos %}<div class="ph"><img src="{{ ph.src }}"><div class="cap">{{ ph.hi }}</div></div>{% endfor %}
+  </div>
+  <div class="rent"><table>
+    <tr><th>मंज़िल (Floor)</th><th>साथ में</th><th style="text-align:right">किराया / महीना</th></tr>
+    {% for u in units %}<tr><td>{{ u.label_hi }} <span class="en" style="font-weight:600;font-size:10.5pt">({{ u.label_en }})</span></td>
+      <td>{{ u.extras_hi|join(', ') if u.extras_hi else '—' }}</td>
+      <td class="amt">{% if show_rent %}{{ inr(u.rent) }}{% else %}कॉल करें{% endif %}</td></tr>{% endfor %}
+    <tr><td colspan="3" class="note">🚗 {% if show_rent %}{{ f.parking_hi }}{% else %}कार पार्किंग उपलब्ध ({{ p.terms.parking.slots }} स्लॉट){% endif %} &nbsp;•&nbsp; 🔐 सिक्योरिटी: {{ f.deposit_hi }}</td></tr>
+  </table></div>
+  <div class="feat">
+    <div>2 सिंगल बेड + 1 अलमारी</div><div>2 पंखे + 9 LED लाइट</div>
+    <div>मॉड्यूलर किचन (अलमारियाँ)</div><div>हरियाली वाली बालकनी</div>
+    <div>बाथरूम-टॉयलेट अलग-अलग</div><div>{{ f.tenants_hi }}</div>
+    <div>मेट्रो गेट नं. 2 के पास</div><div>कोई ब्रोकरेज नहीं</div>
+  </div>
+  <div class="foot">
+    <div class="qr"><img src="{{ qr }}"></div>
+    <div><div class="t1">QR स्कैन करें — घर की सारी फोटो, वीडियो और मेट्रो से रास्ता देखें</div>
+      <div class="t2 en">Scan for all photos, video, rent &amp; route</div>
+      <div class="phone">📞 {{ f.phone_spaced }}</div>
+      <div class="own">कॉल / WhatsApp • {{ p.contact.name_hi }} (मालिक) • {{ p.contact.visit_hours_hi }}</div></div>
+  </div>
+</div></body></html>

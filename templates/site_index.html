@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 Room Set for Rent near Nawada Metro Gate 2, Uttam Nagar — {{ f.rent_min_en }} से | 2 रूम सेट किराये पर</title>
+<meta name="description" content="2 रूम सेट किराये पर — नवादा मेट्रो गेट नंबर 2 के पास, उत्तम नगर, नई दिल्ली। {{ f.floors_en }}. Semi-furnished: 2 beds, almirah, fans, LED, modular kitchen. Car parking. No brokerage. Call {{ f.phone }}.">
+<link rel="canonical" href="{{ f.website }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2 Room Set for Rent — Nawada Metro Gate 2, Uttam Nagar ({{ f.rent_min_en }} से)">
+<meta property="og:description" content="{{ f.floors_en }} • Semi-furnished • Car parking • No brokerage • Call/WhatsApp {{ f.phone }}">
+<meta property="og:image" content="{{ f.website }}assets/cards/og.jpg">
+<meta property="og:url" content="{{ f.website }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c8102e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+<script type="application/ld+json">{{ jsonld }}</script>
+<style>
+:root { --red:#c8102e; --dred:#8e0b21; --yel:#ffd400; --ink:#1a1a1a; --mut:#555; --bg:#fafafa; --wa:#1fa855; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:"Nirmala UI","Segoe UI",system-ui,-apple-system,"Noto Sans Devanagari","Noto Sans",Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+a { color:inherit; }
+.wrap { max-width:980px; margin:0 auto; padding:0 16px; }
+header.top { background:var(--red); color:#fff; text-align:center; padding:22px 12px 18px; }
+header.top h1 { font-size:clamp(28px,6vw,46px); line-height:1.15; }
+header.top .en { font-weight:600; opacity:.95; font-size:clamp(14px,3.4vw,19px); letter-spacing:1px; }
+.loc { background:var(--yel); text-align:center; font-weight:800; padding:10px 12px; font-size:clamp(15px,3.6vw,19px); }
+.rented { background:#111; color:#fff; text-align:center; padding:14px; font-weight:800; font-size:20px; }
+.slider { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:8px; padding:12px 16px; }
+.slider img { scroll-snap-align:center; flex:0 0 86%; max-width:640px; height:min(62vw,420px); object-fit:cover; border-radius:16px; }
+.cta { display:flex; gap:10px; padding:6px 16px 4px; max-width:980px; margin:0 auto; }
+.btn { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; font-weight:800; font-size:19px; padding:15px 10px; border-radius:14px; border:0; cursor:pointer; }
+.btn.call { background:var(--red); color:#fff; } .btn.wa { background:var(--wa); color:#fff; } .btn.listen { background:#fff; color:var(--ink); border:2px solid var(--ink); }
+section { padding:22px 0 6px; }
+h2 { font-size:clamp(22px,4.6vw,30px); margin-bottom:12px; } h2 small { font-size:.55em; color:var(--mut); font-weight:600; margin-left:6px; }
+.units { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+.unit { background:#fff; border-radius:16px; padding:16px 18px; border-left:10px solid var(--red); box-shadow:0 4px 14px rgba(0,0,0,.06); }
+.unit .fl { font-weight:800; font-size:21px; } .unit .fl span { font-size:14px; color:var(--mut); font-weight:600; margin-left:6px; }
+.unit .amt { font-family:"Segoe UI",Arial,sans-serif; font-weight:900; font-size:34px; color:var(--red); }
+.unit .amt small { font-size:14px; color:var(--ink); font-weight:700; }
+.unit .ex { display:inline-block; background:var(--yel); border-radius:8px; padding:1px 10px; font-weight:800; font-size:15px; }
+.unit.na { opacity:.5; border-left-color:#999; } .unit.na .amt::after { content:" — Rented"; font-size:16px; color:#111; }
+.meta { margin-top:12px; background:#fff8e1; border-radius:14px; padding:12px 16px; font-weight:700; }
+ul.ticks { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:6px 18px; font-weight:700; }
+ul.ticks li::before { content:"✔ "; color:var(--red); font-weight:900; }
+.videos { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+.videos video { width:100%; border-radius:14px; background:#000; aspect-ratio:9/16; }
+.gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+.gallery a { display:block; position:relative; } .gallery img { width:100%; height:150px; object-fit:cover; border-radius:10px; display:block; }
+.gallery span { position:absolute; left:0; right:0; bottom:0; background:rgba(0,0,0,.55); color:#fff; font-size:12px; font-weight:700; padding:2px 6px; border-radius:0 0 10px 10px; }
+.route { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; counter-reset:st; }
+.route figure { position:relative; } .route img { width:100%; height:220px; object-fit:cover; border-radius:14px; display:block; }
+.route figcaption { font-weight:800; margin-top:6px; } .route figcaption::before { counter-increment:st; content:counter(st); display:inline-block; width:28px; height:28px; border-radius:50%; background:var(--yel); text-align:center; margin-right:8px; font-family:Arial; }
+.map { width:100%; height:300px; border:0; border-radius:14px; margin-top:12px; }
+form.visit { background:#fff; border-radius:16px; padding:16px; display:grid; gap:10px; box-shadow:0 4px 14px rgba(0,0,0,.06); }
+form.visit label { font-weight:700; font-size:15px; display:grid; gap:4px; }
+form.visit input, form.visit select { font:inherit; padding:11px 12px; border:1.5px solid #ccc; border-radius:10px; width:100%; }
+details { background:#fff; border-radius:12px; padding:12px 16px; margin-bottom:8px; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+summary { font-weight:800; cursor:pointer; }
+footer { margin-top:28px; background:var(--ink); color:#ddd; padding:22px 16px 90px; text-align:center; font-size:14px; }
+footer b { color:#fff; }
+.sticky { position:fixed; left:0; right:0; bottom:0; display:flex; gap:8px; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.96); box-shadow:0 -4px 16px rgba(0,0,0,.12); z-index:9; }
+.sticky .btn { font-size:17px; padding:13px 8px; }
+dialog { border:0; padding:0; background:transparent; max-width:96vw; } dialog img { max-width:96vw; max-height:88vh; border-radius:12px; display:block; }
+dialog::backdrop { background:rgba(0,0,0,.85); }
+.qrbox { display:flex; gap:16px; align-items:center; background:#fff; border-radius:16px; padding:14px; }
+.qrbox img { width:120px; height:120px; image-rendering:pixelated; }
+</style>
+</head>
+<body>
+{% if p.listing.status == 'rented' %}<div class="rented">✅ सभी फ्लैट किराये पर दे दिए गए हैं — धन्यवाद! (All flats rented)</div>{% endif %}
+<header class="top">
+  <h1>किराये के लिए खाली — 2 रूम सेट</h1>
+  <div class="en">2 ROOM SET FOR RENT • SEMI-FURNISHED • {{ f.rent_min_en }} से</div>
+</header>
+<div class="loc">🚇 {{ p.location.landmark_hi }} • {{ p.location.locality_hi }}, नई दिल्ली-{{ p.location.pincode }}</div>
+
+<div class="slider" aria-label="Photos">
+  {% for g in hero_photos %}<img src="assets/img/{{ g.id }}.jpg" alt="{{ g.en }}" loading="{{ 'eager' if loop.index < 3 else 'lazy' }}">{% endfor %}
+</div>
+<div class="cta">
+  <a class="btn call" href="tel:+91{{ f.phone }}">📞 कॉल करें</a>
+  <a class="btn wa" id="waTop" href="{{ wa }}">💬 WhatsApp</a>
+</div>
+<div class="cta">
+  {% if audio %}<button class="btn listen" id="listen" type="button">🔊 हिंदी में पूरी जानकारी सुनें</button>{% endif %}
+</div>
+
+<main class="wrap">
+<section id="rent">
+  <h2>💰 किराया <small>Rent per month</small></h2>
+  <div class="units">
+    {% for u in p.units %}<div class="unit{% if not u.available %} na{% endif %}">
+      <div class="fl">{{ u.label_hi }}<span>{{ u.label_en }}</span></div>
+      <div class="amt">{{ inr(u.rent) }}<small> / महीना</small></div>
+      {% if u.extras_hi %}<span class="ex">+ {{ u.extras_hi|join(', ') }} साथ में</span>{% endif %}
+    </div>{% endfor %}
+  </div>
+  <div class="meta">🚗 {{ f.parking_hi }}<br>🔐 सिक्योरिटी: {{ f.deposit_hi }} &nbsp;•&nbsp; 👨‍👩‍👧 {{ f.tenants_hi }}<br>🏷️ {{ p.listing.brokerage_hi }} &nbsp;•&nbsp; 📅 शिफ्टिंग: {{ p.listing.available_from_hi }}</div>
+</section>
+
+<section id="included">
+  <h2>🛏️ हर फ्लैट में मिलेगा <small>Included in every flat</small></h2>
+  <ul class="ticks">{% for x in p.included_hi %}<li>{{ x }}</li>{% endfor %}</ul>
+  <h2 style="margin-top:18px">⭐ खूबियाँ <small>Highlights</small></h2>
+  <ul class="ticks">{% for x in p.features_hi %}<li>{{ x }}</li>{% endfor %}</ul>
+  <p style="margin-top:10px;color:#555">{{ p.listing.layout_hi }} • {{ p.listing.layout_en }}</p>
+</section>
+
+{% if videos %}<section id="video">
+  <h2>🎥 घर का वीडियो <small>Video tour</small></h2>
+  <div class="videos">{% for v in videos %}<video controls preload="none" playsinline poster="assets/video/{{ v.poster }}"><source src="assets/video/{{ v.file }}" type="video/mp4"></video>{% endfor %}</div>
+</section>{% endif %}
+
+<section id="photos">
+  <h2>📸 सारी फोटो <small>All photos ({{ gallery|length }})</small></h2>
+  <div class="gallery">{% for g in gallery %}<a href="assets/img/{{ g.id }}.jpg" data-full="assets/img/{{ g.id }}.jpg"><img src="assets/thumb/{{ g.id }}.jpg" alt="{{ g.en }}" loading="lazy"><span>{{ g.hi }}</span></a>{% endfor %}</div>
+  <p style="margin-top:10px"><a href="{{ f.drive }}" target="_blank" rel="noopener">📁 Google Drive पर ओरिजिनल फोटो/वीडियो</a> &nbsp;•&nbsp; <a href="assets/photos.zip">⬇️ सारी फोटो (zip)</a></p>
+</section>
+
+<section id="route">
+  <h2>🚇 मेट्रो से रास्ता <small>Route from Nawada Metro Gate No. 2</small></h2>
+  <div class="route">{% for r in route %}<figure><img src="assets/img/{{ r.id }}.jpg" alt="{{ r.en }}" loading="lazy"><figcaption>{{ r.hi }}</figcaption></figure>{% endfor %}</div>
+  <p style="margin-top:10px;font-weight:700">📍 {{ p.location.landmark_hi }} — {{ p.location.walk_from_metro_hi }}। रास्ते में दिक्कत हो तो कॉल करें: <a href="tel:+91{{ f.phone }}">{{ f.phone }}</a></p>
+  <p><a href="{{ maps_link }}" target="_blank" rel="noopener">🗺️ Google Maps में खोलें</a></p>
+  <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ map_q }}&output=embed" title="Map"></iframe>
+</section>
+
+<section id="visit">
+  <h2>📅 घर देखने आएँ <small>Book a visit</small></h2>
+  <p style="margin-bottom:10px">⏰ {{ p.contact.visit_hours_hi }}</p>
+  <form class="visit" id="visitForm">
+    <label>आपका नाम / Name<input name="name" required autocomplete="name"></label>
+    <label>मोबाइल नंबर / Mobile<input name="phone" required inputmode="tel" pattern="[0-9+ ]{10,14}" autocomplete="tel"></label>
+    <label>कितने लोग रहेंगे? / Who will stay?<select name="who"><option>फैमिली / Family</option><option>नौकरी-पेशा / Working</option><option>पति-पत्नी / Couple</option></select></label>
+    <label>कौन सा फ्लोर? / Floor<select name="floor">{% for u in units %}<option>{{ u.label_en }} — {{ inr(u.rent) }}</option>{% endfor %}<option>कोई भी / Any</option></select></label>
+    <label>कब आएँगे? / When?<input name="when" placeholder="जैसे: रविवार सुबह 11 बजे"></label>
+    <button class="btn wa" type="submit">✅ विज़िट बुक करें (WhatsApp)</button>
+    <small style="color:#555">बटन दबाते ही आपकी जानकारी मालिक तक पहुँच जाएगी।</small>
+  </form>
+</section>
+
+<section id="faq">
+  <h2>❓ सवाल-जवाब <small>FAQ</small></h2>
+  {% for q in faq %}<details><summary>{{ q.q_hi }}</summary><p>{{ q.a_hi }}</p><p style="color:#555">{{ q.q_en }} — {{ q.a_en }}</p></details>{% endfor %}
+</section>
+
+<section id="share">
+  <h2>🙏 शेयर करें <small>Share</small></h2>
+  <div class="qrbox"><img src="assets/qr_site.png" alt="QR"><div>किसी जानने वाले को घर चाहिए? यह पेज शेयर करें।<br>
+    <a class="btn wa" style="margin-top:8px;font-size:16px" href="https://wa.me/?text={{ share_text }}">WhatsApp पर शेयर करें</a></div></div>
+</section>
+</main>
+
+<footer>
+  <b>{{ p.contact.name_hi }} ({{ p.contact.role_hi }})</b> • 📞 <a href="tel:+91{{ f.phone }}">{{ f.phone }}</a><br>
+  {{ p.location.landmark_en }}, {{ p.location.locality_en }}, {{ p.location.city_en }} {{ p.location.pincode }}<br>
+  Updated: {{ updated }} • <a href="kit.html">Owner kit</a>
+</footer>
+<div class="sticky"><a class="btn call" href="tel:+91{{ f.phone }}">📞 कॉल</a><a class="btn wa" id="waSticky" href="{{ wa }}">💬 WhatsApp</a></div>
+<dialog id="lb"><img alt=""></dialog>
+{% if audio %}<audio id="aud" src="assets/audio/{{ audio }}" preload="none"></audio>{% endif %}
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), src=(q.get('src')||localStorage.getItem('src')||'website').replace(/[^a-z0-9_-]/gi,'').slice(0,20);
+  if(q.get('src')) localStorage.setItem('src',src);
+  var phone="{{ p.contact.whatsapp }}";
+  function wa(msg){ return "https://wa.me/"+phone+"?text="+encodeURIComponent(msg); }
+  var base="Namaste, maine aapka 2 Room Set (Nawada Metro Gate 2) ka ad dekha ["+src+"]. Kya flat abhi available hai? Main dekhne aana chahta/chahti hoon.";
+  ['waTop','waSticky'].forEach(function(id){var a=document.getElementById(id); if(a) a.href=wa(base);});
+  var NTFY="{{ ntfy_topic }}";
+  document.getElementById('visitForm').addEventListener('submit',function(e){
+    e.preventDefault(); var d=new FormData(this);
+    var msg="🏠 VISIT REQUEST ["+src+"]\nNaam: "+d.get('name')+"\nMobile: "+d.get('phone')+"\nKaun: "+d.get('who')+"\nFloor: "+d.get('floor')+"\nKab: "+(d.get('when')||'-');
+    if(NTFY){ try{ fetch("https://ntfy.sh/"+NTFY,{method:'POST',body:msg,headers:{'Title':'Naya visitor - 2 Room Set','Tags':'house','Priority':'high'}}); }catch(_){} }
+    location.href=wa(msg+"\n\n(Website se bheja gaya)");
+  });
+  var lb=document.getElementById('lb');
+  document.querySelectorAll('.gallery a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault(); lb.querySelector('img').src=a.dataset.full; lb.showModal();});});
+  lb.addEventListener('click',function(){lb.close();});
+  var b=document.getElementById('listen'), au=document.getElementById('aud');
+  if(b&&au){ b.addEventListener('click',function(){ if(au.paused){au.play(); b.textContent='⏸️ रोकें';} else {au.pause(); b.textContent='🔊 हिंदी में पूरी जानकारी सुनें';} }); }
+})();
+</script>
+</body>
+</html>

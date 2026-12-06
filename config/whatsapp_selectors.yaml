@@ -1,0 +1,13 @@
+# WhatsApp Web ke buttons dhoondhne ke selectors (har cheez ke kai options — pehla jo mil jaye).
+# WhatsApp apna design badle aur status fail hone lage, to:
+#   python run.py wa-inspect      (dry run — kuch post nahi karta, sirf buttons ki list private/logs/wa_inspect.json mein likhta hai)
+# phir yahan naya selector jod do. Code badalne ki zaroorat nahi.
+logged_in:      ['#pane-side', '[data-testid="chat-list"]', '[aria-label="Chat list"]', 'div[role="grid"]']
+qr_screen:      ['canvas[aria-label*="Scan"]', 'div[data-ref] canvas', 'text=/Scan to log in|Log into WhatsApp Web|Link with phone number|Steps to log in/i']
+status_nav:     ['[aria-label="Status"]', 'button[title="Status"]', '[aria-label="Updates in Status"]', '[data-icon="status-refreshed"]', '[data-icon="status-outline"]', '[aria-label="स्टेटस"]']
+add_status:     ['[aria-label="Add Status"]', '[aria-label="Add status"]', '[aria-label="My status"]', '[data-icon="plus-rounded"]', '[data-icon="status-plus"]', '[data-icon="wds-ic-add-filled"]', 'text=/Click to add status update/i']
+photo_video:    ['text="Photos & videos"', 'text="Photo and video"', 'text="Photos and videos"', 'li:has-text("Photo")', 'text="फ़ोटो और वीडियो"']
+caption_box:    ['[aria-label="Add a caption"]', 'div[role="textbox"][aria-placeholder*="caption" i]', 'div[contenteditable="true"][data-tab="10"]', 'div[contenteditable="true"]']
+send_button:    ['div[role="button"][aria-label="Send"]', 'button[aria-label="Send"]', '[aria-label^="Send"]', 'span[data-icon="send"]', 'span[data-icon="wds-ic-send-filled"]', 'span[data-icon="send-light"]']
+discard_button: ['text=/^Discard$/i', 'button:has-text("Discard")', 'div[role="button"]:has-text("Discard")']
+my_status_recent: ['text=/Just now|abhi|अभी|today at|आज/i']

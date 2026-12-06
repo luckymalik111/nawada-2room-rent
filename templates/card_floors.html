@@ -1,0 +1,33 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><style>
+{% include "_base.css" %}
+.wrap { width: {{ W }}px; height: {{ H }}px; background: #fff8e1; display: flex; flex-direction: column; }
+.head { height: 420px; padding-top: 172px; text-align: center; flex: none; }
+.head h1 { font-size: 92px; font-weight: 800; line-height: 1.1; }
+.head .sub { font-size: 40px; font-weight: 700; margin-top: 4px; }
+.body { flex: 1; padding: 34px 50px 0; display: flex; flex-direction: column; gap: 20px; }
+.row { display: flex; align-items: center; background: #fff; border-radius: 26px; padding: 18px 28px;
+       box-shadow: 0 8px 24px rgba(0,0,0,.08); border-left: 16px solid #c8102e; }
+.row .fl { flex: 1; } .row .fl b { font-size: 54px; } .row .fl .en { font-size: 30px; color: #555; margin-left: 10px; }
+.extra { display: inline-block; margin-top: 6px; font-size: 32px; font-weight: 800; background: #ffd400; border-radius: 12px; padding: 2px 16px; }
+.row .amt { font-size: 78px; font-weight: 900; font-family: "Segoe UI", Arial; color: #c8102e; text-align: right; line-height: 1; }
+.row .amt small { display: block; font-size: 28px; color: #333; font-weight: 700; margin-top: 4px; }
+.meta { font-size: 40px; font-weight: 700; line-height: 1.5; padding: 4px 6px; }
+.inc { background: #fff; border-radius: 26px; padding: 20px 28px; font-size: 36px; font-weight: 700; line-height: 1.5; border: 4px dashed #c8102e; }
+.inc h3 { font-size: 40px; color: #c8102e; margin-bottom: 4px; }
+.foot { flex: none; margin: 0 50px 165px; text-align: center; border-radius: 26px; padding: 16px; }
+.foot .phone { font-size: 80px; line-height: 1.1; } .foot .t { font-size: 36px; font-weight: 700; }
+</style></head><body><div class="wrap">
+  <div class="head red"><h1>किराया (हर महीना)</h1><div class="sub en">RENT PER MONTH • 2 ROOM SET</div></div>
+  <div class="body">
+    {% for u in units %}<div class="row"><div class="fl"><b>{{ u.label_hi }}</b><span class="en">{{ u.label_en }}</span>
+      {% if u.extras_hi %}<br><span class="extra">+ {{ u.extras_hi|join(', ') }} साथ में</span>{% endif %}</div>
+      <div class="amt">{{ inr(u.rent) }}<small>/महीना</small></div></div>{% endfor %}
+    <div class="meta">
+      <div>🚗 {{ f.parking_hi }}</div>
+      <div>🔐 सिक्योरिटी: {{ f.deposit_hi }}</div>
+      <div>👨‍👩‍👧 {{ f.tenants_hi }} • कोई ब्रोकरेज नहीं</div>
+    </div>
+    <div class="inc"><h3>हर फ्लैट में मिलेगा:</h3>{{ p.included_hi|join(' • ') }}</div>
+  </div>
+  <div class="foot red"><div class="t">कॉल / WhatsApp: {{ p.contact.name_hi }} (मालिक)</div><div class="phone">{{ f.phone_spaced }}</div></div>
+</div></body></html>

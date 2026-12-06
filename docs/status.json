@@ -1,0 +1,21 @@
+{
+ "status": "available",
+ "updated": "2026-12-06T22:57:23+05:30",
+ "units": [
+  {
+   "floor": 2,
+   "rent": 15000,
+   "available": true
+  },
+  {
+   "floor": 3,
+   "rent": 14000,
+   "available": true
+  },
+  {
+   "floor": 4,
+   "rent": 13000,
+   "available": true
+  }
+ ]
+}

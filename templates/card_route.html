@@ -1,0 +1,25 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><style>
+{% include "_base.css" %}
+.wrap { position: relative; width: {{ W }}px; height: {{ H }}px; background: #0b3d91; color: #fff; }
+.head { position: absolute; top: 165px; left: 0; right: 0; text-align: center; }
+.head h1 { font-size: 84px; font-weight: 800; }
+.head .sub { font-size: 38px; font-weight: 600; opacity: .9; }
+.steps { position: absolute; top: 400px; left: 45px; right: 45px; }
+.step { position: relative; height: {{ step_h }}px; margin-bottom: 26px; }
+.step img { width: 100%; height: 100%; object-fit: cover; }
+.step .n { position: absolute; top: 18px; left: 18px; width: 86px; height: 86px; border-radius: 50%; background: #ffd400; color: #111;
+           font: 900 54px/86px "Segoe UI", Arial; text-align: center; }
+.step .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 26px; font-size: 40px; font-weight: 800;
+             background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+.foot { position: absolute; bottom: 165px; left: 45px; right: 45px; background: #fff; color: #111; border-radius: 26px;
+        padding: 18px 26px; display: flex; gap: 22px; align-items: center; }
+.foot .qr { width: 150px; height: 150px; padding: 4px; border: 3px solid #eee; }
+.foot .phone { font-size: 64px; color: #c8102e; } .foot .t { font-size: 32px; font-weight: 700; }
+</style></head><body><div class="wrap">
+  <div class="head"><h1>🚇 मेट्रो से बिल्कुल पास</h1><div class="sub en">Nawada Metro Station (Blue Line) • Gate No. 2</div></div>
+  <div class="steps">
+    {% for s in steps %}<div class="step round"><img src="{{ s.photo }}"><div class="n">{{ loop.index }}</div><div class="cap">{{ s.hi }}</div></div>{% endfor %}
+  </div>
+  <div class="foot"><div class="qr"><img src="{{ qr }}"></div>
+    <div><div class="t">रास्ते में दिक्कत? कॉल करें</div><div class="phone">{{ f.phone_spaced }}</div><div class="t">QR स्कैन करें: मैप + पूरी जानकारी</div></div></div>
+</div></body></html>

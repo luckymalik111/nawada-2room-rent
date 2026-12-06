@@ -1,0 +1,126 @@
+# =====================================================================
+#  SINGLE SOURCE OF TRUTH — sab ads, WhatsApp status, website, pamphlet,
+#  video aur portal-kit YAHIN se bante hain.
+#  Kuch bhi badle (rent, koi floor rent ho gaya, number) to sirf yahan
+#  badlo aur phir chalao:      python run.py build
+#  (ya Telegram bot par: /rent 3 14500   /rented 2   /available 2)
+# =====================================================================
+
+listing:
+  id: nawada-2room
+  # available = ads chalu | paused = ads ruk jayenge | rented = sab floor bhar gaye (sab band + website par "Rented" banner)
+  status: available
+  type_en: "2 Room Set"
+  type_hi: "2 रूम सेट"
+  layout_en: "2 rooms + modular kitchen + bathroom & toilet (separate) + balcony"
+  layout_hi: "2 कमरे + मॉड्यूलर किचन + बाथरूम व टॉयलेट (अलग-अलग) + बालकनी"
+  available_from_en: "Immediately"
+  available_from_hi: "तुरंत"
+  brokerage_en: "No brokerage — deal directly with the owner"
+  brokerage_hi: "कोई ब्रोकरेज नहीं — सीधे मालिक से बात करें"
+
+location:
+  locality_en: "Nawada, Uttam Nagar"
+  locality_hi: "नवादा, उत्तम नगर"
+  city_en: "New Delhi"
+  city_hi: "नई दिल्ली"
+  pincode: "110059"
+  landmark_en: "Near Nawada Metro Station Gate No. 2 (Blue Line)"
+  landmark_hi: "नवादा मेट्रो स्टेशन गेट नंबर 2 के पास (ब्लू लाइन)"
+  # Google Maps par khojne ke liye (exact pin mile to maps_pin_url bhar dena)
+  map_query: "Nawada Metro Station Gate 2, Uttam Nagar, New Delhi"
+  maps_pin_url: ""          # e.g. https://maps.app.goo.gl/xxxx  (khaali = Gate 2 ka search link)
+  walk_from_metro_en: "right next to Gate No. 2"
+  walk_from_metro_hi: "गेट नंबर 2 के बिल्कुल पास"
+
+contact:
+  name_en: "Ganeshwar Malik"
+  name_hi: "गणेश्वर मलिक"
+  role_en: "Owner"
+  role_hi: "मालिक"
+  phone: "7683033323"          # call
+  whatsapp: "917683033323"     # country code ke saath, bina + ke
+  visit_hours_en: "Daily 10 AM – 7 PM (please call before coming)"
+  visit_hours_hi: "रोज़ सुबह 10 से शाम 7 बजे तक (आने से पहले कॉल करें)"
+
+# Har floor ka alag flat. Koi floor rent ho jaye => available: false
+units:
+  - floor: 2
+    label_en: "2nd Floor"
+    label_hi: "दूसरी मंज़िल"
+    rent: 15000
+    extras_en: ["Refrigerator"]
+    extras_hi: ["फ्रिज"]
+    available: true
+  - floor: 3
+    label_en: "3rd Floor"
+    label_hi: "तीसरी मंज़िल"
+    rent: 14000
+    extras_en: ["Cooler"]
+    extras_hi: ["कूलर"]
+    available: true
+  - floor: 4
+    label_en: "4th Floor"
+    label_hi: "चौथी मंज़िल"
+    rent: 13000
+    extras_en: []
+    extras_hi: []
+    available: true
+
+terms:
+  deposit_months: 1
+  deposit_en: "1 month's rent"
+  deposit_hi: "1 महीने का किराया"
+  furnishing_en: "Semi-furnished"
+  furnishing_hi: "सेमी-फर्निश्ड"
+  tenants_en: "Families & working professionals"
+  tenants_hi: "फैमिली और नौकरी-पेशा लोग"
+  parking:
+    type_en: "Car parking"
+    type_hi: "कार पार्किंग"
+    slots: 2
+    rent: 2000
+
+# Har flat mein milne wala saaman (sab floors par same)
+included_en:
+  - "2 single beds"
+  - "1 almirah (wardrobe)"
+  - "2 ceiling fans"
+  - "9 LED lights"
+  - "Modular kitchen — overhead cabinets, granite platform, sink"
+included_hi:
+  - "2 सिंगल बेड"
+  - "1 अलमारी"
+  - "2 सीलिंग पंखे"
+  - "9 LED लाइट"
+  - "मॉड्यूलर किचन — ऊपर अलमारियाँ, ग्रेनाइट स्लैब, सिंक"
+
+features_en:
+  - "Right next to Nawada Metro Gate No. 2 (Blue Line)"
+  - "Airy, bright & clean rooms"
+  - "Balcony with green / park view"
+  - "Modular kitchen with cabinets"
+  - "Separate bathroom & toilet"
+  - "Car parking available (2 slots)"
+  - "Direct owner — no brokerage"
+features_hi:
+  - "नवादा मेट्रो गेट नंबर 2 के बिल्कुल पास (ब्लू लाइन)"
+  - "हवादार, रोशनी वाले, साफ़-सुथरे कमरे"
+  - "हरियाली / पार्क व्यू वाली बालकनी"
+  - "मॉड्यूलर किचन (अलमारियों सहित)"
+  - "बाथरूम और टॉयलेट अलग-अलग"
+  - "कार पार्किंग उपलब्ध (2 स्लॉट)"
+  - "सीधे मालिक से — कोई ब्रोकरेज नहीं"
+
+links:
+  # 1 Nov wale pamphlet ka QR isi Drive folder par jata hai — ise kabhi delete mat karna
+  gallery_drive: "https://drive.google.com/drive/folders/1nnwb2wV5TzTQr_fn_eZcA9CkKoYweTBj?usp=sharing"
+  # GitHub Pages website (repo: luckymalik111/nawada-2room-rent)
+  website: "https://luckymalik111.github.io/nawada-2room-rent/"
+  youtube: ""        # video upload karke link yahan
+  facebook: ""
+  nobroker: ""
+  magicbricks: ""
+  acres99: ""
+  housing: ""
+  olx: ""

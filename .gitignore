@@ -1,0 +1,13 @@
+# Secrets, logs, state, leads — KABHI GitHub par nahi
+private/
+.env
+*.env
+# Generated (python run.py build se dobara ban jata hai)
+build/
+__pycache__/
+*.pyc
+*.tmp
+# OS / editor
+Thumbs.db
+desktop.ini
+.vscode/

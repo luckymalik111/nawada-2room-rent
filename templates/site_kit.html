@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner Kit — 2 Room Set Nawada (copy-paste ads)</title>
+<meta name="robots" content="noindex">
+<style>
+body { font-family:"Nirmala UI","Segoe UI",system-ui,Arial,sans-serif; margin:0; background:#f4f4f4; color:#1a1a1a; line-height:1.45; }
+header { background:#c8102e; color:#fff; padding:16px; } header h1 { margin:0; font-size:24px; }
+main { max-width:900px; margin:0 auto; padding:12px; }
+.card { background:#fff; border-radius:14px; padding:14px 16px; margin:12px 0; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+h2 { font-size:20px; margin:4px 0 8px; } h3 { font-size:16px; margin:12px 0 4px; }
+pre { white-space:pre-wrap; background:#fafafa; border:1px solid #e5e5e5; border-radius:10px; padding:10px; font:14px/1.45 "Nirmala UI","Segoe UI",Arial; margin:4px 0; }
+button.copy { background:#1a1a1a; color:#fff; border:0; border-radius:8px; padding:7px 12px; font-weight:700; cursor:pointer; }
+button.copy.ok { background:#1fa855; }
+table { border-collapse:collapse; width:100%; font-size:14px; } td { border-bottom:1px solid #eee; padding:5px 6px; vertical-align:top; } td:first-child { font-weight:700; width:42%; }
+ol { padding-left:20px; } li { margin:3px 0; }
+a.dl { display:inline-block; margin:4px 6px 4px 0; background:#ffd400; padding:7px 12px; border-radius:8px; font-weight:800; text-decoration:none; color:#111; }
+.warn { background:#fff3cd; border-left:6px solid #ffb300; padding:8px 12px; border-radius:8px; }
+</style></head><body>
+<header><h1>🧰 Owner Kit — har platform ka ready ad</h1><div>Copy dabao → app mein paste karo. Photos neeche se download karo. (Ye page Google par nahi dikhta.)</div></header>
+<main>
+<div class="card"><h2>📥 Downloads</h2>
+  <a class="dl" href="assets/photos.zip">Saari photos (zip)</a>
+  <a class="dl" href="assets/print/pamphlet_rent.pdf">Pamphlet A4 (rent ke saath)</a>
+  <a class="dl" href="assets/print/pamphlet_norent.pdf">Pamphlet A4 (bina rent)</a>
+  <a class="dl" href="assets/print/tearoff.pdf">Tear-off poster (patti wala)</a>
+  <a class="dl" href="assets/cards/youtube_thumb.jpg">YouTube thumbnail</a>
+  {% for v in videos %}<a class="dl" href="assets/video/{{ v.file }}">Video {{ loop.index }}</a>{% endfor %}
+  {% if audio %}<a class="dl" href="assets/audio/{{ audio }}">Hindi voice note (forward karne ke liye)</a>{% endif %}
+</div>
+
+<div class="card"><h2>🧾 Portal form ke fields (sab portals par same)</h2>
+<table>
+<tr><td>Listing type</td><td>Rent → Residential → Independent / Builder Floor</td></tr>
+<tr><td>BHK</td><td>2 BHK (2 Room Set) — description mein "2 room set" likha hai</td></tr>
+<tr><td>Floors (alag-alag listing banao)</td><td>{% for u in units %}{{ u.label_en }}: {{ inr(u.rent) }}{% if u.extras_en %} (+{{ u.extras_en|join(', ') }}){% endif %}<br>{% endfor %}</td></tr>
+<tr><td>Total floors in building</td><td>(building ki total manzil bharo)</td></tr>
+<tr><td>Security deposit</td><td>{{ f.deposit_en }}</td></tr>
+<tr><td>Furnishing</td><td>Semi-furnished — {{ f.included_en }}</td></tr>
+<tr><td>Parking</td><td>{{ f.parking_en }}</td></tr>
+<tr><td>Preferred tenants</td><td>Family + Working professionals (Bachelors: working)</td></tr>
+<tr><td>Available from</td><td>Immediately</td></tr>
+<tr><td>Bathrooms</td><td>1 bathroom + separate toilet</td></tr>
+<tr><td>Balcony</td><td>Yes</td></tr>
+<tr><td>Locality / Landmark</td><td>{{ p.location.locality_en }} — {{ p.location.landmark_en }}, {{ p.location.pincode }}</td></tr>
+<tr><td>Contact</td><td>{{ p.contact.name_en }} — {{ f.phone }}</td></tr>
+<tr><td>Area (sq ft)</td><td class="warn">Andaza bharo (portal maangta hai) — exact pata ho to property.yaml mein bhi daal do</td></tr>
+</table></div>
+
+<div class="card"><h2>🏷️ Title</h2>
+<pre id="t1">{{ c.portal.title_en }}</pre><button class="copy" data-t="t1">Copy</button>
+<pre id="t2">{{ c.portal.title_short_en }}</pre><button class="copy" data-t="t2">Copy (chhota)</button></div>
+
+<div class="card"><h2>📝 Description</h2>
+<h3>English</h3><pre id="d1">{{ fill(c.portal.description_en) }}</pre><button class="copy" data-t="d1">Copy English</button>
+<h3>हिंदी</h3><pre id="d2">{{ fill(c.portal.description_hi) }}</pre><button class="copy" data-t="d2">Copy Hindi</button></div>
+
+<div class="card"><h2>🌐 Kahan-kahan post karna hai (sab FREE) — order of impact</h2>
+<ol>
+<li><b>NoBroker</b> (app) → Post Your Property → Rent → photos (8-15) → description. Har floor ki alag listing.</li>
+<li><b>99acres</b> (app) → Post Property → Owner → Rent. Free listing.</li>
+<li><b>MagicBricks</b> (app) → Post Property (Free) → Owner.</li>
+<li><b>Housing.com</b> (app) → List Property → Owner (Free).</li>
+<li><b>Facebook Marketplace</b> → Create listing → Property for sale/rent → Rent. Photos + description.</li>
+<li><b>Facebook Groups</b> → "Flats in West Delhi", "Uttam Nagar flats & rooms", "Dwarka/Janakpuri rent" jaise groups join karo, rules padh kar 2-3 din mein ek baar post (neeche wala social post).</li>
+<li><b>OLX</b> → Sell → Properties → For Rent: Houses & Apartments.</li>
+<li><b>Quikr Homes / Square Yards</b> → free owner listing.</li>
+<li><b>YouTube Shorts</b> → videos upload (title/description neeche). Ek baar upload = hamesha search mein.</li>
+<li><b>Google</b> → website pehle se live hai; Search Console mein submit karne se jaldi dikhega.</li>
+</ol>
+<p class="warn">⚡ Portals par roz ya har 2-3 din "Refresh / Boost (free)" dabane se listing upar aati hai. Telegram/ntfy par roz reminder aata hai. Listing expire ho to "Renew" karo.</p></div>
+
+<div class="card"><h2>📣 Facebook / Groups / Telegram post</h2>
+{% for s in social %}<pre id="s{{ loop.index }}">{{ s }}
+
+{{ c.hashtags }}</pre><button class="copy" data-t="s{{ loop.index }}">Copy post {{ loop.index }}</button>{% endfor %}</div>
+
+<div class="card"><h2>▶️ YouTube</h2>
+<h3>Title</h3><pre id="y1">{{ fill(c.youtube.title) }}</pre><button class="copy" data-t="y1">Copy</button>
+<h3>Description</h3><pre id="y2">{{ fill(c.youtube.description) }}</pre><button class="copy" data-t="y2">Copy</button>
+<h3>Tags</h3><pre id="y3">{{ c.youtube.tags }}</pre><button class="copy" data-t="y3">Copy</button></div>
+
+<div class="card"><h2>💬 WhatsApp Business (papa ji ke phone par EK BAAR set karo)</h2>
+<p>Papa ji padh nahi paate, isliye har naye message ka jawab apne aap jayega. Steps: Play Store se <b>WhatsApp Business</b> install → same number ({{ f.phone }}) → chats transfer → <b>Settings → Business tools → Greeting message</b> (ON, "Everyone") → neeche wala text. <b>Away message</b> → "Always send". <b>Quick replies</b> → shortcuts.</p>
+<h3>Greeting message</h3><pre id="w1">{{ fill(c.whatsapp_business.greeting) }}</pre><button class="copy" data-t="w1">Copy</button>
+<h3>Away message</h3><pre id="w2">{{ fill(c.whatsapp_business.away) }}</pre><button class="copy" data-t="w2">Copy</button>
+<h3>Quick replies</h3>{% for k, v in c.whatsapp_business.quick_replies.items() %}<pre id="q{{ loop.index }}">{{ k }} → {{ fill(v) }}</pre><button class="copy" data-t="q{{ loop.index }}">Copy {{ k }}</button>{% endfor %}</div>
+
+<div class="card"><h2>📝 Kirayedar milne ke baad</h2>
+<ol>
+<li>ID lo (Aadhaar + photo) — <b>Delhi Police tenant verification</b> online karo (delhipolice.gov.in → Tenant Registration) ya thane mein. Zaroori hai.</li>
+<li>Rent agreement (11 mahine) — e-stamp paper par; template: <code>docs/rent_agreement_template.md</code> (repo mein).</li>
+<li>Security + pehle mahine ka kiraya UPI/bank se lo (cash se bacho — record rehta hai).</li>
+<li><code>python run.py rented 3</code> (ya Telegram par <code>/rented 3</code>) — us floor ke ads band, website par "Rented".</li>
+</ol></div>
+</main>
+<script>
+document.querySelectorAll('button.copy').forEach(function(b){ b.addEventListener('click', function(){
+  var t=document.getElementById(b.dataset.t).innerText; navigator.clipboard.writeText(t).then(function(){ b.classList.add('ok'); b.textContent='✓ Copied'; setTimeout(function(){b.classList.remove('ok'); b.textContent='Copy';},1500); });
+});});
+</script>
+</body></html>

@@ -1,0 +1,41 @@
+# Har photo kya dikhati hai + kahan use hogi. Nayi photo daalni ho to media/originals/photos
+# mein "27_photo.jpeg" jaisa naam rakho aur yahan ek line jodo.
+# role: metro | route | building | parking | stairs | room | bedroom | kitchen | bathroom | balcony | view | entry
+# star: true = sabse achhi photos (hero cards / thumbnails mein pehle)
+photos:
+  "03": {role: metro,    star: true,  en: "Nawada Metro Station — Gate No. 2",   hi: "नवादा मेट्रो — गेट नंबर 2"}
+  "06": {role: metro,    star: true,  en: "Gate No. 2 — the building is right here", hi: "गेट नंबर 2 — बिल्डिंग यहीं पास में"}
+  "02": {role: route,    star: false, en: "Najafgarh Road chowk near the metro",  hi: "मेट्रो के पास नजफगढ़ रोड चौक"}
+  "01": {role: route,    star: false, en: "Market lane nearby",                   hi: "पास का बाज़ार / गली"}
+  "04": {role: building, star: true,  en: "The building — balconies on every floor", hi: "बिल्डिंग — हर फ्लोर पर बालकनी"}
+  "05": {role: building, star: false, en: "Building front",                        hi: "बिल्डिंग का सामने का हिस्सा"}
+  "09": {role: building, star: false, en: "Main entrance",                        hi: "मुख्य गेट"}
+  "07": {role: building, star: false, en: "Building entrance", hi: "बिल्डिंग का गेट"}
+  "11": {role: parking,  star: true,  en: "Covered car parking (2 slots)",         hi: "कवर्ड कार पार्किंग (2 स्लॉट)"}
+  "12": {role: parking,  star: false, en: "Parking area",                          hi: "पार्किंग एरिया"}
+  "08": {role: stairs,   star: false, en: "Clean staircase",                       hi: "साफ़ सीढ़ियाँ"}
+  "21": {role: bedroom,  star: true,  en: "Bedroom with balcony & big window",     hi: "बालकनी और बड़ी खिड़की वाला कमरा"}
+  "23": {role: bedroom,  star: true,  en: "Second room with designer ceiling",     hi: "डिज़ाइनर छत वाला दूसरा कमरा"}
+  "14": {role: room,     star: true,  en: "Almirah (wardrobe) included",           hi: "अलमारी साथ में"}
+  "16": {role: room,     star: false, en: "Bright room with ceiling fan",          hi: "पंखे के साथ रोशनी वाला कमरा"}
+  "18": {role: entry,    star: false, en: "Entry & passage",                       hi: "एंट्री और गलियारा"}
+  "24": {role: kitchen,  star: true,  en: "Modular kitchen with cabinets",         hi: "अलमारियों वाला मॉड्यूलर किचन"}
+  "25": {role: kitchen,  star: true,  en: "Granite platform & sink",               hi: "ग्रेनाइट स्लैब और सिंक"}
+  "19": {role: bathroom, star: true,  en: "Separate bathroom & toilet",            hi: "बाथरूम और टॉयलेट अलग-अलग"}
+  "22": {role: bathroom, star: false, en: "Bathroom & toilet",                     hi: "बाथरूम और टॉयलेट"}
+  "26": {role: bathroom, star: false, en: "Bathroom & toilet doors",               hi: "बाथरूम और टॉयलेट"}
+  "17": {role: balcony,  star: true,  en: "Balcony view — palm trees & park",      hi: "बालकनी से हरियाली और पार्क का नज़ारा"}
+  "20": {role: balcony,  star: true,  en: "Balcony",                               hi: "बालकनी"}
+  "13": {role: view,     star: false, en: "Green view from the balcony",           hi: "बालकनी से हरा-भरा नज़ारा"}
+  "15": {role: view,     star: false, en: "Open terrace view — metro line visible", hi: "खुला नज़ारा — मेट्रो लाइन दिखती है"}
+  "10": {role: view,     star: false, en: "Lane view from above",                  hi: "ऊपर से गली का नज़ारा"}
+
+# Website gallery + reel ka order (sabse pehle sabse achhi)
+gallery_order: ["21","24","17","23","14","25","19","20","04","11","03","06","16","13","15","18","22","26","12","08","09","07","05","02","01","10"]
+
+# "Metro se rasta" card / website section ka order
+route_order: ["03","06","02","09","11"]
+
+videos:
+  "90_video1.mp4":      {en: "Walkthrough — part 1", hi: "घर का वीडियो — भाग 1"}
+  "93_video2_full.mp4": {en: "Walkthrough — part 2", hi: "घर का वीडियो — भाग 2"}
