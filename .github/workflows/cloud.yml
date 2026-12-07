@@ -1,0 +1,20 @@
+# RentBot cloud monitor (GitHub Actions — public repo par FREE).
+# Roz 11:00 IST: website chal rahi? PC zinda hai (raat ka backup aaya)? WhatsApp status lag raha?
+# Problem mili to job FAIL hota hai -> GitHub aapko EMAIL karta hai (+ ntfy alert, agar repo secret NTFY_TOPIC set ho).
+name: cloud-monitor
+on:
+  schedule:
+    - cron: "30 5 * * *"   # 05:30 UTC = 11:00 IST
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Website + PC heartbeat + WhatsApp status check
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python3 .github/scripts/cloud_check.py

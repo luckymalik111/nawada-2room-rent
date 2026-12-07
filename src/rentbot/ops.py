@@ -26,7 +26,8 @@ CO_AUTHOR = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 def run(cmd: list[str], cwd: Path | str = ROOT, check: bool = True, timeout: int = 600, inp: str | None = None) -> subprocess.CompletedProcess:
     env = dict(os.environ, GCM_INTERACTIVE="never", GIT_TERMINAL_PROMPT="0")
     r = subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True, timeout=timeout, input=inp, env=env,
-                       encoding="utf-8", errors="replace")
+                       encoding="utf-8", errors="replace",
+                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))  # no console window under pythonw
     if check and r.returncode != 0:
         raise RuntimeError(f"{' '.join(cmd[:3])} failed: {(r.stderr or r.stdout)[-400:]}")
     return r
@@ -253,14 +254,15 @@ def watchdog() -> dict:
         out["bot"] = "alive" if tg else "not configured"
     if out["internet"]:
         slot = whatsapp.due_slot()
-        if slot and prop()["listing"]["status"] == "available":
+        if slot and prop()["listing"]["status"] == "available" and settings()["whatsapp_status"].get("enabled", True):
             last_fail = read_state("wa_status").get("catchup_try_" + slot)
             if last_fail != now().strftime("%Y-%m-%d %H"):  # ghante mein ek hi koshish
                 s = read_state("wa_status"); s["catchup_try_" + slot] = now().strftime("%Y-%m-%d %H"); write_state("wa_status", s)
                 out["catch_up"] = slot
                 res = whatsapp.post_slot(slot)
                 out["catch_up_ok"] = res.get("ok")
-                append_event("selfheal", what=f"missed status {slot} posted", ok=res.get("ok"))
+                if not res.get("skipped"):
+                    append_event("selfheal", what=f"missed status {slot} posted", ok=res.get("ok"))
         hc = read_state("health")
         if hc.get("site_checked", "")[:10] != now().strftime("%Y-%m-%d"):
             out["site_ok"] = _http_ok(prop()["links"]["website"])

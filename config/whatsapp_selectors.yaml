@@ -11,3 +11,7 @@ caption_box:    ['[aria-label="Add a caption"]', 'div[role="textbox"][aria-place
 send_button:    ['div[role="button"][aria-label="Send"]', 'button[aria-label="Send"]', '[aria-label^="Send"]', 'span[data-icon="send"]', 'span[data-icon="wds-ic-send-filled"]', 'span[data-icon="send-light"]']
 discard_button: ['text=/^Discard$/i', 'button:has-text("Discard")', 'div[role="button"]:has-text("Discard")']
 my_status_recent: ['text=/Just now|abhi|अभी|today at|आज/i']
+# QR ke bina 'phone number se link' (python run.py wa-login --phone)
+phone_link:     ['text=/Log in with phone number/i', 'text=/Link with phone number/i', 'div[role="button"]:has-text("phone number")', 'span[role="button"]:has-text("phone number")', 'text=/फ़ोन नंबर/']
+phone_input:    ['input[aria-label*="phone number" i]', 'input[type="tel"]', 'input[inputmode="tel"]', 'form input[type="text"]', 'input[type="text"]']
+next_button:    ['button:has-text("Next")', 'div[role="button"]:has-text("Next")', 'text=/^Next$/', 'text=/^आगे$/']

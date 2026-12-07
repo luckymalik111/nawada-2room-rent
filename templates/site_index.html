@@ -137,7 +137,7 @@ dialog::backdrop { background:rgba(0,0,0,.85); }
     <label>कौन सा फ्लोर? / Floor<select name="floor">{% for u in units %}<option>{{ u.label_en }} — {{ inr(u.rent) }}</option>{% endfor %}<option>कोई भी / Any</option></select></label>
     <label>कब आएँगे? / When?<input name="when" placeholder="जैसे: रविवार सुबह 11 बजे"></label>
     <button class="btn wa" type="submit">✅ विज़िट बुक करें (WhatsApp)</button>
-    <small style="color:#555">बटन दबाते ही आपकी जानकारी मालिक तक पहुँच जाएगी।</small>
+    <small style="color:#555">बटन दबाते ही WhatsApp खुलेगा — भेज दीजिए, मालिक आपसे संपर्क करेंगे। या सीधे कॉल करें: {{ f.phone }}</small>
   </form>
 </section>
 
@@ -169,11 +169,9 @@ dialog::backdrop { background:rgba(0,0,0,.85); }
   function wa(msg){ return "https://wa.me/"+phone+"?text="+encodeURIComponent(msg); }
   var base="Namaste, maine aapka 2 Room Set (Nawada Metro Gate 2) ka ad dekha ["+src+"]. Kya flat abhi available hai? Main dekhne aana chahta/chahti hoon.";
   ['waTop','waSticky'].forEach(function(id){var a=document.getElementById(id); if(a) a.href=wa(base);});
-  var NTFY="{{ ntfy_topic }}";
   document.getElementById('visitForm').addEventListener('submit',function(e){
     e.preventDefault(); var d=new FormData(this);
     var msg="🏠 VISIT REQUEST ["+src+"]\nNaam: "+d.get('name')+"\nMobile: "+d.get('phone')+"\nKaun: "+d.get('who')+"\nFloor: "+d.get('floor')+"\nKab: "+(d.get('when')||'-');
-    if(NTFY){ try{ fetch("https://ntfy.sh/"+NTFY,{method:'POST',body:msg,headers:{'Title':'Naya visitor - 2 Room Set','Tags':'house','Priority':'high'}}); }catch(_){} }
     location.href=wa(msg+"\n\n(Website se bheja gaya)");
   });
   var lb=document.getElementById('lb');

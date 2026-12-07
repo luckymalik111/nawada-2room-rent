@@ -11,7 +11,7 @@ paths:
   onedrive_backup_dir: "C:/Users/Filix-Admin/OneDrive/Backups/rent_pipeline"
 
 whatsapp_status:
-  enabled: true
+  enabled: false   # band; chalu: python run.py wa-on
   # Har slot mein kitne items. Bahut zyada daaloge to log status mute kar dete hain — 3-5 best hai.
   slots:
     morning: {time: "09:30", items: 4}

@@ -11,12 +11,14 @@ Note: WhatsApp officially automation support nahi karta. Isliye volume kam rakha
 from __future__ import annotations
 
 import json
+import os
+import re
 import subprocess
 import time
 from pathlib import Path
 
-from .core import (BUILD, LOGS, CONFIG, append_event, captions, curated, facts, fill, get_logger, load_yaml,
-                   notify, now, prop, read_state, rotate, settings, write_state)
+from .core import (BUILD, LOGS, CONFIG, STATE, append_event, captions, curated, facts, fill, get_logger, load_yaml,
+                   notify, notify_file, now, prop, read_state, rotate, settings, write_state)
 
 log = get_logger("whatsapp")
 SEL = CONFIG / "whatsapp_selectors.yaml"
@@ -24,6 +26,33 @@ SEL = CONFIG / "whatsapp_selectors.yaml"
 
 class WAError(Exception):
     pass
+
+
+class WABusy(WAError):
+    pass
+
+
+# Ek waqt mein ek hi kaam WhatsApp profile chala sakta hai (scheduled post + watchdog + login takraayein nahi).
+LOCK = STATE / "wa.lock"
+
+
+def lock_busy(max_age_min: int = 45) -> bool:
+    try:
+        d = json.loads(LOCK.read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    return d.get("pid") != os.getpid() and (time.time() - float(d.get("t", 0))) < max_age_min * 60
+
+
+def _lock(take: bool) -> None:
+    try:
+        if take:
+            STATE.mkdir(parents=True, exist_ok=True)
+            LOCK.write_text(json.dumps({"pid": os.getpid(), "t": time.time()}), encoding="utf-8")
+        elif LOCK.exists() and json.loads(LOCK.read_text(encoding="utf-8")).get("pid") == os.getpid():
+            LOCK.unlink(missing_ok=True)
+    except Exception:
+        pass
 
 
 def selectors() -> dict:
@@ -37,7 +66,8 @@ def kill_profile_edge(profile: str) -> int:
           "Where-Object { $_.CommandLine -and $_.CommandLine.ToLower().Contains('" + prof.replace("'", "''") + "') } | "
           "ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue; $_.ProcessId }")
     try:
-        r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=60)
+        r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=60,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))  # no console window under pythonw
         n = len([x for x in r.stdout.split() if x.strip().isdigit()])
         if n:
             log.info("killed %d stale Edge processes on WA profile", n)
@@ -59,31 +89,46 @@ class WhatsAppWeb:
     # ---------------------------------------------------------- lifecycle
     def __enter__(self):
         from playwright.sync_api import sync_playwright
-        kill_profile_edge(self.profile)
-        self.pw = sync_playwright().start()
-        last = None
-        for attempt in range(2):
-            try:
-                self.ctx = self.pw.chromium.launch_persistent_context(
-                    self.profile, channel="msedge", headless=self.headless,
-                    viewport={"width": 1280, "height": 860}, args=["--window-position=40,40", "--disable-notifications"])
-                break
-            except Exception as e:  # profile locked etc.
-                last = e
-                kill_profile_edge(self.profile)
-        if self.ctx is None:
-            raise WAError(f"Edge launch failed: {last}")
-        self.page = self.ctx.pages[0] if self.ctx.pages else self.ctx.new_page()
-        self.page.set_default_timeout(20000)
-        return self
+        if lock_busy():
+            raise WABusy("WhatsApp profile abhi doosre kaam mein busy hai")
+        _lock(True)
+        try:
+            kill_profile_edge(self.profile)
+            self.pw = sync_playwright().start()
+            last = None
+            for attempt in range(2):
+                try:
+                    self.ctx = self.pw.chromium.launch_persistent_context(
+                        self.profile, channel="msedge", headless=self.headless,
+                        viewport={"width": 1280, "height": 860}, args=["--window-position=40,40", "--disable-notifications"])
+                    break
+                except Exception as e:  # profile locked etc.
+                    last = e
+                    kill_profile_edge(self.profile)
+            if self.ctx is None:
+                raise WAError(f"Edge launch failed: {last}")
+            self.page = self.ctx.pages[0] if self.ctx.pages else self.ctx.new_page()
+            self.page.set_default_timeout(20000)
+            return self
+        except Exception:
+            self.__exit__()
+            raise
 
     def __exit__(self, *exc):
         try:
             if self.ctx:
                 self.ctx.close()
+        except Exception:
+            pass
         finally:
-            if self.pw:
-                self.pw.stop()
+            try:
+                if self.pw:
+                    self.pw.stop()
+            except Exception:
+                pass
+            finally:
+                self.ctx = self.pw = None
+                _lock(False)
 
     # ---------------------------------------------------------- helpers
     def first(self, key: str, timeout: float = 10.0, visible: bool = True):
@@ -281,6 +326,12 @@ def post_slot(slot: str = "morning", dry_run: bool = False, force: bool = False)
         return {"ok": True, "skipped": "listing not available"}
     if not st["whatsapp_status"].get("enabled", True) and not force:
         return {"ok": True, "skipped": "disabled"}
+    today = now().strftime("%Y-%m-%d")
+    if not force and not dry_run and str(read_state("wa_status").get(slot, ""))[:10] == today:
+        return {"ok": True, "skipped": f"{slot} aaj pehle hi post ho chuka"}
+    if lock_busy():
+        log.info("WhatsApp busy -> %s skip (doosra kaam chal raha)", slot)
+        return {"ok": False, "skipped": "busy"}
     items, cap = pick_items(slot)
     attempts = st["whatsapp_status"].get("max_attempts", 3)
     last_err = ""
@@ -308,6 +359,8 @@ def post_slot(slot: str = "morning", dry_run: bool = False, force: bool = False)
             append_event("wa_status", ok=True, dry_run=dry_run, slot=slot, items=res["items"], verified=res.get("verified"))
             log.info("status %s OK: %s", slot, res)
             return res
+        except WABusy:
+            return {"ok": False, "skipped": "busy"}
         except Exception as e:
             last_err = str(e)[:300]
             log.warning("status %s attempt %d failed: %s", slot, i, last_err)
@@ -347,4 +400,99 @@ def login_flow(minutes: int = 10) -> str:
             if wa.first("logged_in", timeout=3):
                 wa.page.wait_for_timeout(8000)
                 return "login OK"
+        return "timeout"
+
+
+# ====================================================================== phone-number linking (QR ke bina)
+LINK_HELP = ("Papa ji ke phone par: WhatsApp kholo > upar 3 dots (⋮) > Linked devices > Link a device > "
+             "neeche 'Link with phone number instead' > yeh 8 akshar ka code daalo. "
+             "(Ya phone par aayi notification 'Enter code to link new device' par tap karke code daalo.)")
+
+
+def _read_link_code(page) -> str | None:
+    """Screen par dikh raha 8-akshar ka link code padho (kai tareeke; na mile to None)."""
+    try:
+        return page.evaluate(r"""() => {
+          const a = document.querySelector('[data-link-code]');
+          if (a) { const c = (a.getAttribute('data-link-code') || '').replace(/[^A-Za-z0-9]/g, '');
+                   if (c.length === 8) return c.toUpperCase(); }
+          const singles = Array.from(document.querySelectorAll('span,div')).filter(e =>
+              e.children.length === 0 && e.offsetParent !== null && /^[A-Z0-9]$/.test((e.innerText || '').trim()));
+          for (const lvl of [1, 2, 3, 4]) {
+            const groups = new Map();
+            for (const s of singles) {
+              let k = s; for (let i = 0; i < lvl && k; i++) k = k.parentElement;
+              if (!k) continue;
+              if (!groups.has(k)) groups.set(k, []);
+              groups.get(k).push(s.innerText.trim());
+            }
+            for (const arr of groups.values()) if (arr.length === 8) return arr.join('');
+          }
+          const t = document.body.innerText || '';
+          if (!/code/i.test(t)) return null;
+          const m = t.match(/\b([A-Z0-9]{4})[\s-]+([A-Z0-9]{4})\b/);
+          return m ? m[1] + m[2] : null;
+        }""")
+    except Exception:
+        return None
+
+
+def login_phone(phone: str | None = None, minutes: int = 12) -> str:
+    """WhatsApp Web 'Link with phone number' flow. Code phone alert (ntfy/Telegram) + screen par aata hai;
+    papa ji ke phone par code daalna hota hai (LINK_HELP). Code expire ho to naya code apne aap bhejta hai."""
+    num = re.sub(r"\D", "", phone or prop()["contact"]["whatsapp"])
+    if len(num) == 10:
+        num = "91" + num
+    with WhatsAppWeb(headless=False) as wa:
+        state = wa.open()
+        if state == "ready":
+            return "already logged in"
+        link = wa.first("phone_link", timeout=25)
+        if not link:
+            raise WAError(f"'Link with phone number' option nahi mila — QR wala tareeka: python run.py wa-login ({wa.shot('nophonelink')})")
+        link.click()
+        wa.page.wait_for_timeout(2500)
+        inp = wa.first("phone_input", timeout=20)
+        if not inp:
+            raise WAError(f"phone number box nahi mila ({wa.shot('nophoneinput')})")
+        inp.click()
+        wa.page.keyboard.press("Control+A")
+        wa.page.keyboard.press("Backspace")
+        wa.page.keyboard.type("+" + num, delay=70)
+        wa.page.wait_for_timeout(1000)
+        try:
+            typed = re.sub(r"\D", "", inp.input_value())
+        except Exception:
+            typed = num
+        if not typed.endswith(num[-10:]):
+            wa.page.keyboard.press("Control+A")
+            wa.page.keyboard.press("Backspace")
+            wa.page.keyboard.type(num[-10:], delay=70)
+            wa.page.wait_for_timeout(800)
+        nxt = wa.first("next_button", timeout=8)
+        (nxt.click() if nxt else wa.page.keyboard.press("Enter"))
+        sent = None
+        end = time.time() + minutes * 60
+        while time.time() < end:
+            if wa.first("logged_in", timeout=2):
+                wa.page.wait_for_timeout(10000)
+                write_state("wa_link", {"linked": now().isoformat(timespec="seconds")})
+                append_event("wa_login", ok=True, via="phone_code")
+                notify("Papa ji ka WhatsApp PC se link ho gaya ✅ Ab roz status apne aap lagega.", "WhatsApp linked", "high")
+                return "login OK"
+            code = _read_link_code(wa.page)
+            if code and code != sent:
+                pretty = code[:4] + "-" + code[4:]
+                shot = wa.shot("link_code")
+                msg = f"WhatsApp LINK CODE: {pretty}\n{LINK_HELP}"
+                print(msg, flush=True)
+                write_state("wa_link", {"code": pretty, "ts": now().isoformat(timespec="seconds"), "screenshot": shot})
+                notify(msg, "WhatsApp link code", "high")
+                notify_file(shot, f"Code: {pretty}", "WhatsApp link code")
+                sent = code
+            elif not code and not sent and time.time() > end - minutes * 60 + 60:
+                notify_file(wa.shot("link_screen"), "Link screen (code padh nahi paya) — photo dekho", "WhatsApp link")
+                sent = "screenshot"
+            wa.page.wait_for_timeout(2500)
+        append_event("wa_login", ok=False, via="phone_code", error="timeout")
         return "timeout"

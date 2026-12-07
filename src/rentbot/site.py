@@ -87,7 +87,6 @@ def build_site() -> dict:
     ctx = dict(p=p, f=f, c=c, units=available_units(p), gallery=gallery, hero_photos=hero or gallery[:6], route=route,
                videos=vids, audio=audio, faq=faq, maps_link=maps_link, map_q=map_q, wa=wa_link("website", p),
                jsonld=_jsonld(p, f), updated=now().strftime("%d %b %Y"), share_text=share_text,
-               ntfy_topic=env.get("NTFY_TOPIC", ""),
                social=[fill(x, f) for lang in ("hinglish", "hi", "en") for x in c["social_posts"].get(lang, [])])
     from markupsafe import Markup
     ctx["jsonld"] = Markup(ctx["jsonld"])

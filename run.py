@@ -11,6 +11,7 @@ Roz ka kaam Windows Task Scheduler apne aap chalata hai. Haath se chalana ho to:
   python run.py rented 3 | all         # floor kiraye par chala gaya -> uske ads band
   python run.py available 3 | all      # floor fir khaali
   python run.py pause | resume         # saare ads rok/chalu
+  python run.py wa-on | wa-off         # WhatsApp auto-status chalu/band
   python run.py watchdog | report | backup | status
   python run.py github-setup | push "message" | install-tasks | notify-test "hello"
   python run.py bot                    # Telegram control bot (daemon)
@@ -95,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     r = sub.add_parser("rent"); r.add_argument("floor", type=int); r.add_argument("amount", type=int)
     rd = sub.add_parser("rented"); rd.add_argument("floors")
     av = sub.add_parser("available"); av.add_argument("floors")
-    sub.add_parser("pause"); sub.add_parser("resume")
+    sub.add_parser("pause"); sub.add_parser("resume"); sub.add_parser("wa-on"); sub.add_parser("wa-off")
     for c in ("watchdog", "report", "backup", "github-setup", "install-tasks", "bot", "video"):
         sub.add_parser(c)
     pu = sub.add_parser("push"); pu.add_argument("message", nargs="?", default="Update")
@@ -149,6 +150,12 @@ def main(argv: list[str] | None = None) -> int:
         _set_listing_status("paused" if a.cmd == "pause" else "available")
         core.notify(f"Ads {'ROKE gaye (pause)' if a.cmd == 'pause' else 'fir CHALU'}", "Listing")
         print("listing:", core.prop()["listing"]["status"])
+    elif a.cmd in ("wa-on", "wa-off"):
+        on = a.cmd == "wa-on"
+        core.save_yaml_text_replace(core.CONFIG / "settings.yaml", r"(whatsapp_status:\s*\n\s*enabled:\s*)\w+.*",
+                                    r"\g<1>" + ("true" if on else "false   # band; chalu: python run.py wa-on"))
+        core.notify(f"WhatsApp auto-status {'CHALU' if on else 'BAND'}", "WhatsApp")
+        print("whatsapp_status.enabled =", core.settings()["whatsapp_status"]["enabled"])
     elif a.cmd == "watchdog":
         from rentbot import ops
         print(ops.watchdog())

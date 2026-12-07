@@ -1,4 +1,4 @@
-# RentBot — Windows Task Scheduler setup (dobara chalana safe hai; purane tasks overwrite hote hain)
+# RentBot - Windows Task Scheduler setup (dobara chalana safe hai; purane tasks overwrite hote hain)
 # Chalao:  powershell -ExecutionPolicy Bypass -File scripts\install_tasks.ps1
 param(
   [string]$Root = "D:\rent_pipeline",
@@ -11,13 +11,13 @@ $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -Ru
 function New-Settings([int]$hours) {
   $limit = if ($hours -le 0) { [TimeSpan]::Zero } else { New-TimeSpan -Hours $hours }
   New-ScheduledTaskSettingsSet -StartWhenAvailable -WakeToRun -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
-    -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 5) -ExecutionTimeLimit $limit -MultipleInstances IgnoreNew
+    -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 5) -ExecutionTimeLimit $limit -MultipleInstances IgnoreNew -Priority 5
 }
 
 function Register-RentTask([string]$Name, [string]$CmdArgs, $Trigger, [int]$Hours = 1) {
   $action = New-ScheduledTaskAction -Execute $Py -Argument "`"$Root\run.py`" $CmdArgs" -WorkingDirectory $Root
   Register-ScheduledTask -TaskName "RentBot-$Name" -Action $action -Trigger $Trigger -Settings (New-Settings $Hours) `
-    -Principal $principal -Description "RentBot (2 Room Set Nawada) — $CmdArgs" -Force | Out-Null
+    -Principal $principal -Description "RentBot (2 Room Set Nawada) - $CmdArgs" -Force | Out-Null
   Write-Output "OK  RentBot-$Name  ->  run.py $CmdArgs"
 }
 

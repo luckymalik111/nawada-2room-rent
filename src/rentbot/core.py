@@ -370,3 +370,42 @@ def notify(text: str, title: str = "RentBot", priority: str = "default") -> list
             log.warning("telegram notify failed: %s", e)
     log.info("notify[%s] %s: %s", ",".join(sent) or "none", title, text[:200])
     return sent
+
+
+def notify_file(path, text: str = "", title: str = "RentBot", priority: str = "high") -> list[str]:
+    """Photo/screenshot phone par: ntfy attachment + Telegram photo. Kabhi crash nahi karta."""
+    p = Path(path)
+    sent: list[str] = []
+    if not p.exists():
+        return sent
+    env = load_env()
+    log = get_logger("notify")
+    data = p.read_bytes()
+    topic = env.get("NTFY_TOPIC")
+    if topic:
+        try:
+            msg = " ".join(text.encode("ascii", "ignore").decode().split())[:1500] or p.name
+            req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=data, method="PUT",
+                                         headers={"Filename": p.name, "Message": msg, "Priority": priority, "Tags": "house",
+                                                  "Title": title.encode("ascii", "ignore").decode() or "RentBot"})
+            urllib.request.urlopen(req, timeout=60).read()
+            sent.append("ntfy")
+        except Exception as e:
+            log.warning("ntfy file failed: %s", e)
+    tok, chat = env.get("TELEGRAM_BOT_TOKEN"), env.get("TELEGRAM_OWNER_CHAT_ID")
+    if tok and chat:
+        try:
+            b = "----rentbot" + os.urandom(8).hex()
+            body = b""
+            for k, v in (("chat_id", str(chat)), ("caption", f"🏠 {title}\n{text}"[:1000])):
+                body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+            body += (f'--{b}\r\nContent-Disposition: form-data; name="photo"; filename="{p.name}"\r\n'
+                     f"Content-Type: image/png\r\n\r\n").encode() + data + f"\r\n--{b}--\r\n".encode()
+            req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendPhoto", data=body,
+                                         headers={"Content-Type": f"multipart/form-data; boundary={b}"})
+            urllib.request.urlopen(req, timeout=60).read()
+            sent.append("telegram")
+        except Exception as e:
+            log.warning("telegram photo failed: %s", e)
+    log.info("notify_file[%s] %s", ",".join(sent) or "none", p.name)
+    return sent
