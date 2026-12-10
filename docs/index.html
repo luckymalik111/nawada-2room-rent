@@ -6,6 +6,7 @@
 <title>2 Room Set for Rent near Nawada Metro Gate 2, Uttam Nagar — ₹13,000 से | 2 रूम सेट किराये पर</title>
 <meta name="description" content="2 रूम सेट किराये पर — नवादा मेट्रो गेट नंबर 2 के पास, उत्तम नगर, नई दिल्ली। 2nd Floor ₹15,000/month (with refrigerator) • 3rd Floor ₹14,000/month (with cooler) • 4th Floor ₹13,000/month. Semi-furnished: 2 beds, almirah, fans, LED, modular kitchen. Car parking. No brokerage. Call 7683033323.">
 <link rel="canonical" href="https://luckymalik111.github.io/nawada-2room-rent/">
+<link rel="alternate" type="text/plain" href="https://luckymalik111.github.io/nawada-2room-rent/llms.txt" title="llms.txt — listing facts in plain text for AI assistants">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2 Room Set for Rent — Nawada Metro Gate 2, Uttam Nagar (₹13,000 से)">
 <meta property="og:description" content="2nd Floor ₹15,000/month (with refrigerator) • 3rd Floor ₹14,000/month (with cooler) • 4th Floor ₹13,000/month • Semi-furnished • Car parking • No brokerage • Call/WhatsApp 7683033323">
@@ -84,7 +85,7 @@ dialog::backdrop { background:rgba(0,0,0,.85); }
   <a class="btn wa" id="waTop" href="https://wa.me/917683033323?text=Namaste%2C%20maine%20aapka%202%20Room%20Set%20%28Nawada%20Metro%20Gate%202%29%20ka%20ad%20dekha%20%5Bwebsite%5D.%20Kya%20flat%20abhi%20available%20hai%3F%20Main%20dekhne%20aana%20chahta/chahti%20hoon.">💬 WhatsApp</a>
 </div>
 <div class="cta">
-  
+  <button class="btn listen" id="listen" type="button">🔊 हिंदी में पूरी जानकारी सुनें</button>
 </div>
 
 <main class="wrap">
@@ -116,7 +117,10 @@ dialog::backdrop { background:rgba(0,0,0,.85); }
   <p style="margin-top:10px;color:#555">2 कमरे + मॉड्यूलर किचन + बाथरूम व टॉयलेट (अलग-अलग) + बालकनी • 2 rooms + modular kitchen + bathroom &amp; toilet (separate) + balcony</p>
 </section>
 
-
+<section id="video">
+  <h2>🎥 घर का वीडियो <small>Video tour</small></h2>
+  <div class="videos"><video controls preload="none" playsinline poster="assets/video/reel.jpg"><source src="assets/video/reel.mp4" type="video/mp4"></video><video controls preload="none" playsinline poster="assets/video/tour1.jpg"><source src="assets/video/tour1.mp4" type="video/mp4"></video></div>
+</section>
 
 <section id="photos">
   <h2>📸 सारी फोटो <small>All photos (26)</small></h2>
@@ -142,7 +146,7 @@ dialog::backdrop { background:rgba(0,0,0,.85); }
     <label>कौन सा फ्लोर? / Floor<select name="floor"><option>2nd Floor — ₹15,000</option><option>3rd Floor — ₹14,000</option><option>4th Floor — ₹13,000</option><option>कोई भी / Any</option></select></label>
     <label>कब आएँगे? / When?<input name="when" placeholder="जैसे: रविवार सुबह 11 बजे"></label>
     <button class="btn wa" type="submit">✅ विज़िट बुक करें (WhatsApp)</button>
-    <small style="color:#555">बटन दबाते ही आपकी जानकारी मालिक तक पहुँच जाएगी।</small>
+    <small style="color:#555">बटन दबाते ही WhatsApp खुलेगा — भेज दीजिए, मालिक आपसे संपर्क करेंगे। या सीधे कॉल करें: 7683033323</small>
   </form>
 </section>
 
@@ -161,11 +165,11 @@ dialog::backdrop { background:rgba(0,0,0,.85); }
 <footer>
   <b>गणेश्वर मलिक (मालिक)</b> • 📞 <a href="tel:+917683033323">7683033323</a><br>
   Near Nawada Metro Station Gate No. 2 (Blue Line), Nawada, Uttam Nagar, New Delhi 110059<br>
-  Updated: 06 Dec 2026 • <a href="kit.html">Owner kit</a>
+  Updated: 10 Dec 2026 • <a href="kit.html">Owner kit</a>
 </footer>
 <div class="sticky"><a class="btn call" href="tel:+917683033323">📞 कॉल</a><a class="btn wa" id="waSticky" href="https://wa.me/917683033323?text=Namaste%2C%20maine%20aapka%202%20Room%20Set%20%28Nawada%20Metro%20Gate%202%29%20ka%20ad%20dekha%20%5Bwebsite%5D.%20Kya%20flat%20abhi%20available%20hai%3F%20Main%20dekhne%20aana%20chahta/chahti%20hoon.">💬 WhatsApp</a></div>
 <dialog id="lb"><img alt=""></dialog>
-
+<audio id="aud" src="assets/audio/info_hi.mp3" preload="none"></audio>
 <script>
 (function(){
   var q=new URLSearchParams(location.search), src=(q.get('src')||localStorage.getItem('src')||'website').replace(/[^a-z0-9_-]/gi,'').slice(0,20);
@@ -174,11 +178,9 @@ dialog::backdrop { background:rgba(0,0,0,.85); }
   function wa(msg){ return "https://wa.me/"+phone+"?text="+encodeURIComponent(msg); }
   var base="Namaste, maine aapka 2 Room Set (Nawada Metro Gate 2) ka ad dekha ["+src+"]. Kya flat abhi available hai? Main dekhne aana chahta/chahti hoon.";
   ['waTop','waSticky'].forEach(function(id){var a=document.getElementById(id); if(a) a.href=wa(base);});
-  var NTFY="";
   document.getElementById('visitForm').addEventListener('submit',function(e){
     e.preventDefault(); var d=new FormData(this);
     var msg="🏠 VISIT REQUEST ["+src+"]\nNaam: "+d.get('name')+"\nMobile: "+d.get('phone')+"\nKaun: "+d.get('who')+"\nFloor: "+d.get('floor')+"\nKab: "+(d.get('when')||'-');
-    if(NTFY){ try{ fetch("https://ntfy.sh/"+NTFY,{method:'POST',body:msg,headers:{'Title':'Naya visitor - 2 Room Set','Tags':'house','Priority':'high'}}); }catch(_){} }
     location.href=wa(msg+"\n\n(Website se bheja gaya)");
   });
   var lb=document.getElementById('lb');

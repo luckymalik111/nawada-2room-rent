@@ -13,7 +13,7 @@ Maksad: mummy-papa ke budhape ka kharcha (rent income). **Sab FREE tools — koi
 | Kaam | Kaise | Kab |
 |---|---|---|
 | WhatsApp **Status** (papa ji ka account) | Playwright + Edge + WhatsApp Web (`src/rentbot/whatsapp.py`) | roz 09:30 + 19:30 |
-| Website (photos, video, rasta, rent, visit form, FAQ, Hindi audio) | GitHub Pages `docs/` | hamesha live |
+| Website (photos, video, rasta, rent, visit form, FAQ, Hindi audio) + `llms.txt` (AI assistants/agents ke liye saaf text: rent, kaun sa floor khaali, contact) | GitHub Pages `docs/` | hamesha live |
 | Owner kit (har portal ka copy-paste ad, downloads) | `docs/kit.html` | — |
 | Cards, pamphlet (print PDF), QR, videos, Hindi voice | Edge headless render + ffmpeg + edge-tts | `python run.py build` |
 | Watchdog (missed status → turant post, bot restart, disk/site check) | `ops.watchdog()` | har 30 min |
@@ -36,7 +36,7 @@ templates/                     HTML templates: cards, pamphlet, website (site_in
 src/rentbot/core.py            paths, config, facts() (sab placeholders), state/events, notify()/notify_file()
 src/rentbot/creatives.py       photo enhance, QR, status cards, posts, pamphlet PDF (Edge headless render)
 src/rentbot/video.py           9:16 status videos, voice reel, website videos (ffmpeg + edge-tts)
-src/rentbot/site.py            website builder -> docs/
+src/rentbot/site.py            website builder -> docs/ (index, kit, llms.txt, robots, sitemap, status.json)
 src/rentbot/whatsapp.py        WhatsApp Web status poster (lock, retries, verify, logout alert, phone-code login)
 src/rentbot/ops.py             GitHub, backup, watchdog, report, dashboard, scheduler
 src/rentbot/doctor.py          health check

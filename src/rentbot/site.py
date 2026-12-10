@@ -41,6 +41,56 @@ def _jsonld(p: dict, f) -> str:
     return json.dumps(data, ensure_ascii=False)
 
 
+def _llms_txt(p: dict, f, faq: list[dict], maps_link: str, has_video: bool) -> str:
+    """docs/llms.txt (llmstxt.org format) — the listing as plain text for AI assistants/agents.
+    Built ONLY from property.yaml + faq.yaml (same facts as the page): price and availability in clear text,
+    no login, no "price on request". Rebuilt on every build, so rent/rented changes reach it automatically."""
+    site = f["website"]
+    lst, loc, c, t = p["listing"], p["location"], p["contact"], p["terms"]
+    status = lst.get("status", "available")
+    where = f"{loc['landmark_en'][0].lower()}{loc['landmark_en'][1:]}, {loc['locality_en']}, {loc['city_en']} {loc['pincode']}"
+    nums = [u["label_en"].replace(" Floor", "") for u in p["units"]]
+    floors = (", ".join(nums[:-1]) + " and " + nums[-1]) if len(nums) > 1 else "".join(nums)
+    out = [f"# {lst['type_en']} for Rent near Nawada Metro Gate No. 2, Uttam Nagar, New Delhi", "",
+           f"> Owner's own listing, no brokerage: separate {lst['type_en']} flats on the {floors} floor — "
+           f"{where}. Updated {now():%d %b %Y}.", ""]
+    if status == "rented":
+        out.append("Status: all flats are rented right now — no vacancy.")
+    elif status == "paused":
+        out.append("Status: listing paused — please call the owner to check availability.")
+    else:
+        out.append(f"Status: available — move in {lst['available_from_en'].lower()}.")
+    out += ["", "Flats and monthly rent:"]
+    for u in p["units"]:
+        extras = u.get("extras_en") or []
+        with_ = f", with {', '.join(e.lower() for e in extras)}" if extras else ""
+        state = "rented" if (status == "rented" or not u.get("available", True)) else \
+            ("call to confirm" if status == "paused" else "available")
+        out.append(f"- {u['label_en']}: {inr(u['rent'])}/month{with_} — {state}")
+    out += ["", "Details (same in every flat):",
+            f"- Layout: {lst['layout_en']}",
+            f"- Furnishing: {t['furnishing_en']} — {', '.join(p['included_en'])}",
+            f"- Security deposit: {t['deposit_en']}",
+            f"- Parking: {f['parking_en']}",
+            f"- Tenants: {t['tenants_en']}",
+            f"- Brokerage: {lst['brokerage_en']}",
+            "", "Contact the owner directly:",
+            f"- {c['name_en']} ({c['role_en']}): call +91 {f['phone_spaced']}",
+            f"- WhatsApp: https://wa.me/{c['whatsapp']}",
+            f"- Visits: {c['visit_hours_en']}",
+            f"- Map: {maps_link}",
+            "- The website's visit form only opens WhatsApp with a ready message — no login, no payment.",
+            "", "Frequently asked questions:"]
+    out += [f"- {q['q_en']} {q['a_en'][:1].upper()}{q['a_en'][1:]}" for q in faq if q.get("q_en") and q.get("a_en")]
+    media = "photos, videos, " if has_video else "photos, "
+    out += ["", "## Listing pages", "",
+            f"- [Main listing page]({site}): {media}route photos from Metro Gate No. 2, rent, FAQ (Hindi + English)",
+            f"- [Live availability]({site}status.json): each floor's rent and available true/false",
+            "", "## Optional", "",
+            f"- [All photos (ZIP)]({site}assets/photos.zip): website-size photos of the flats, building and route", ""]
+    return "\n".join(out)
+
+
 def build_site() -> dict:
     p = prop()
     f = facts(p)
@@ -93,7 +143,8 @@ def build_site() -> dict:
     (DOCS / "index.html").write_text(jenv.get_template("site_index.html").render(**ctx), encoding="utf-8")
     (DOCS / "kit.html").write_text(jenv.get_template("site_kit.html").render(**ctx), encoding="utf-8")
 
-    # SEO + hosting extras
+    # SEO + hosting extras (+ llms.txt: plain-text facts for AI assistants and agents)
+    (DOCS / "llms.txt").write_text(_llms_txt(p, f, faq, maps_link, bool(vids)), encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /kit.html\nSitemap: {f['website']}sitemap.xml\n", encoding="utf-8")
     (DOCS / "sitemap.xml").write_text(

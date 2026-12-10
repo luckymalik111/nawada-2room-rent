@@ -1,0 +1,45 @@
+# 2 Room Set for Rent near Nawada Metro Gate No. 2, Uttam Nagar, New Delhi
+
+> Owner's own listing, no brokerage: separate 2 Room Set flats on the 2nd, 3rd and 4th floor — near Nawada Metro Station Gate No. 2 (Blue Line), Nawada, Uttam Nagar, New Delhi 110059. Updated 10 Dec 2026.
+
+Status: available — move in immediately.
+
+Flats and monthly rent:
+- 2nd Floor: ₹15,000/month, with refrigerator — available
+- 3rd Floor: ₹14,000/month, with cooler — available
+- 4th Floor: ₹13,000/month — available
+
+Details (same in every flat):
+- Layout: 2 rooms + modular kitchen + bathroom & toilet (separate) + balcony
+- Furnishing: Semi-furnished — 2 single beds, 1 almirah (wardrobe), 2 ceiling fans, 9 LED lights, Modular kitchen — overhead cabinets, granite platform, sink
+- Security deposit: 1 month's rent
+- Parking: Car parking ₹2,000/month extra (2 slots)
+- Tenants: Families & working professionals
+- Brokerage: No brokerage — deal directly with the owner
+
+Contact the owner directly:
+- Ganeshwar Malik (Owner): call +91 76830 33323
+- WhatsApp: https://wa.me/917683033323
+- Visits: Daily 10 AM – 7 PM (please call before coming)
+- Map: https://www.google.com/maps/search/?api=1&query=Nawada%20Metro%20Station%20Gate%202%2C%20Uttam%20Nagar%2C%20New%20Delhi
+- The website's visit form only opens WhatsApp with a ready message — no login, no payment.
+
+Frequently asked questions:
+- What is the rent? 2nd Floor ₹15,000/month (with refrigerator) • 3rd Floor ₹14,000/month (with cooler) • 4th Floor ₹13,000/month. Car parking ₹2,000/month extra (2 slots).
+- Security deposit? 1 month's rent. No brokerage.
+- What is included? 2 single beds, 1 almirah (wardrobe), 2 ceiling fans, 9 LED lights, modular kitchen. 2nd floor also has a refrigerator, 3rd floor a cooler.
+- Where is it? How far from metro? Near Nawada Metro Station Gate No. 2 (Blue Line), Nawada, Uttam Nagar, New Delhi 110059 — right next to Gate No. 2.
+- Is there parking? Yes — Car parking ₹2,000/month extra (2 slots).
+- Family or bachelors? Families & working professionals.
+- When can I visit? Daily 10 AM – 7 PM (please call before coming). Phone: 7683033323
+- When can I move in? Immediately — the flats are vacant.
+- Electricity & water? Please call 7683033323 for electricity & water details.
+
+## Listing pages
+
+- [Main listing page](https://luckymalik111.github.io/nawada-2room-rent/): photos, videos, route photos from Metro Gate No. 2, rent, FAQ (Hindi + English)
+- [Live availability](https://luckymalik111.github.io/nawada-2room-rent/status.json): each floor's rent and available true/false
+
+## Optional
+
+- [All photos (ZIP)](https://luckymalik111.github.io/nawada-2room-rent/assets/photos.zip): website-size photos of the flats, building and route
